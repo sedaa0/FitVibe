@@ -1,0 +1,25 @@
+{
+  "name": "FitVibe: Train Smarter",
+  "short_name": "FitVibe",
+  "description": "Akıllı antrenman, beslenme, AI fotoğraf kalori tarayıcı ve sesli asistan",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b0b0d",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
