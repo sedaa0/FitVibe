@@ -331,7 +331,7 @@ details.v5-g{background:var(--panel);border:1px solid var(--line);border-radius:
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 
 <style>
-body:not(.ft-authenticated) .app{display:none!important}
+body:not(.ft-authenticated) .app,body:not(.ft-authenticated) #ftc-launcher,body:not(.ft-authenticated) #ftc-panel,body:not(.ft-authenticated) .fv-vfab,body:not(.ft-authenticated) .fv-vpanel{display:none!important}
 #ftAuthGate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 15% 10%,#382116 0,transparent 42%),radial-gradient(ellipse at 90% 90%,#20202a 0,transparent 40%),#0b0b0d}
 #ftAuthGate[hidden]{display:none!important}
 .ft-auth-card{width:min(440px,100%);padding:clamp(22px,5vw,34px);border:1px solid #38343a;border-radius:24px;background:linear-gradient(145deg,#1a1a20,#111115);box-shadow:0 28px 90px #0009}
@@ -355,23 +355,26 @@ body.ft-needs-name #profTabs .ft-tab[data-t="goals"]{opacity:.5}
 .ft-user-dropdown[hidden]{display:none!important}
 .ft-user-email{font-size:12px;color:#d6d6dc;padding:6px 8px;border-bottom:1px solid var(--line);word-break:break-all}
 .ft-logout-item{width:100%;display:inline-flex!important;justify-content:center;text-align:center;white-space:nowrap}
+.ft-pw-item{width:100%;display:inline-flex!important;justify-content:center;align-items:center;gap:6px;text-align:center;white-space:nowrap}
 @media(max-width:900px){.top-actions{gap:6px}}
 .fv-theme-menu{position:relative;display:inline-flex;align-items:center}
 .fv-theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer;transition:.2s;padding:0;flex:none}
 .fv-theme-btn:hover,.fv-theme-btn[aria-expanded="true"]{border-color:var(--orange);transform:translateY(-1px)}
 .fv-theme-orb{width:20px;height:20px;border-radius:50%;background:conic-gradient(#f07832,#eab308,#10b981,#06b6d4,#3b82f6,#8b5cf6,#ec4899,#ef4444,#f07832);display:grid;place-items:center;box-shadow:0 0 0 1px #0006}
 .fv-theme-orb::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);border:1.5px solid var(--panel)}
-.fv-theme-dropdown{position:absolute;top:calc(100% + 8px);right:0;min-width:230px;max-height:78vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 14px 36px #000b;z-index:65;display:grid;gap:6px}
-.fv-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px}
-.fv-mode-btn{border:0;border-radius:8px;padding:7px 8px;background:transparent;color:var(--muted);font-size:12px;font-weight:750;transition:.15s}
-.fv-mode-btn.active{background:var(--orange);color:#fff}
+.fv-theme-dropdown{position:absolute;top:calc(100% + 8px);right:0;width:min(300px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 14px 36px #0007;z-index:60;display:grid;gap:8px}
 .fv-theme-dropdown[hidden]{display:none!important}
-.fv-theme-head{font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--muted);padding:4px 8px 6px;border-bottom:1px solid var(--line);margin-bottom:2px;text-transform:uppercase}
-.fv-theme-opt{display:flex;align-items:center;gap:10px;width:100%;border:1px solid transparent;background:transparent;color:var(--text);padding:8px 10px;border-radius:10px;font-size:12.5px;font-weight:650;text-align:left;transition:.15s}
+.fv-theme-modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:11px}
+.fv-theme-mode{border:0;border-radius:8px;padding:7px 8px;background:transparent;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
+.fv-theme-mode.active{background:var(--orange);color:#fff}
+.fv-theme-head{font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--muted);padding:2px 4px 4px;border-bottom:1px solid var(--line);text-transform:uppercase}
+.fv-theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.fv-theme-opt{display:flex;align-items:center;gap:7px;width:100%;border:1px solid transparent;background:transparent;color:var(--text);padding:7px 8px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;text-align:left;transition:.15s;min-width:0}
+.fv-theme-opt span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fv-theme-opt:hover{background:var(--panel2)}
 .fv-theme-opt.active{background:var(--panel2);border-color:var(--orange);color:var(--orange2)}
-.fv-theme-dot{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid #fff3}
-.fv-theme-check{margin-left:auto;font-size:12px;color:var(--orange2)}
+.fv-theme-dot{width:13px;height:13px;border-radius:50%;flex:none;border:1px solid rgba(128,128,128,.35)}
+.fv-theme-check{margin-left:auto;font-size:11px;color:var(--orange2);flex:none}
 </style>
 
 </head>
@@ -422,7 +425,7 @@ body.ft-needs-name #profTabs .ft-tab[data-t="goals"]{opacity:.5}
   <button id="bottomMore"><span>☰</span>Menü</button>
 </nav>
 <main>
-<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">FitVibe / <span id="crumb">GENEL BAKIŞ</span></div><div class="page-title" id="topTitle">Bugün nasıl hissediyorsun?</div></div></div><div class="top-actions"><div class="fv-theme-menu" id="fvThemeMenu"><button type="button" class="fv-theme-btn" id="fvThemeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="fvThemeDropdown" title="Tema değiştir"><span class="fv-theme-orb"></span></button><div class="fv-theme-dropdown" id="fvThemeDropdown" role="menu" hidden><div class="fv-theme-head">Arka plan</div><div class="fv-mode-switch" role="group" aria-label="Arka plan rengi"><button type="button" class="fv-mode-btn" data-mode="dark">🌙 Siyah</button><button type="button" class="fv-mode-btn" data-mode="light">☀️ Beyaz</button></div><div class="fv-theme-head" style="margin-top:4px">Tema rengi</div><div id="fvThemeList"></div></div></div><div class="date-chip" id="today"></div><button class="btn" onclick="navigate('myprogram')">🏋️ Antrenmana git</button><div class="ft-user-menu" id="ftUserMenu"><button type="button" class="ft-top-avatar" id="ftAvatarBtn" aria-haspopup="true" aria-expanded="false" aria-controls="ftUserDropdown" title="Hesap">FV</button><div class="ft-user-dropdown" id="ftUserDropdown" role="menu" hidden><div class="ft-user-email" id="ftUserEmail" aria-live="polite"></div><button class="btn danger smallbtn ft-logout-item" id="ftLogoutBtn" type="button" role="menuitem">Çıkış Yap</button></div></div></div></header>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">FitVibe / <span id="crumb">GENEL BAKIŞ</span></div><div class="page-title" id="topTitle">Bugün nasıl hissediyorsun?</div></div></div><div class="top-actions"><div class="fv-theme-menu" id="fvThemeMenu"><button type="button" class="fv-theme-btn" id="fvThemeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="fvThemeDropdown" title="Tema değiştir"><span class="fv-theme-orb"></span></button><div class="fv-theme-dropdown" id="fvThemeDropdown" role="menu" hidden><div class="fv-theme-head">Görünüm Modu</div><div class="fv-theme-modes" id="fvThemeModes"><button type="button" class="fv-theme-mode" data-mode="dark">Koyu</button><button type="button" class="fv-theme-mode" data-mode="light">Beyaz</button></div><div class="fv-theme-head">Renk Paleti</div><div class="fv-theme-grid" id="fvThemeList"></div></div></div><div class="date-chip" id="today"></div><button class="btn" onclick="navigate('myprogram')">🏋️ Antrenmana git</button><div class="ft-user-menu" id="ftUserMenu"><button type="button" class="ft-top-avatar" id="ftAvatarBtn" aria-haspopup="true" aria-expanded="false" aria-controls="ftUserDropdown" title="Hesap">FV</button><div class="ft-user-dropdown" id="ftUserDropdown" role="menu" hidden><div class="ft-user-email" id="ftUserEmail" aria-live="polite"></div><button class="btn secondary smallbtn ft-pw-item" id="ftChangePwBtn" type="button" role="menuitem"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Şifre Değiştir</button><button class="btn danger smallbtn ft-logout-item" id="ftLogoutBtn" type="button" role="menuitem">Çıkış Yap</button></div></div></div></header>
 
 <section class="page active" id="page-dashboard">
   <div class="grid stats">
@@ -2631,6 +2634,7 @@ renderProfile();renderGuide();renderPlans();renderMyProgram();renderProgress();f
 .ftc-form{display:flex;align-items:flex-end;gap:9px;padding:12px 14px;border-top:1px solid var(--line);background:#101013}
 .ftc-input{flex:1;resize:none;max-height:110px;min-height:40px;background:#101014;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--text);outline:none;line-height:1.4;font-size:13px}
 .ftc-input:focus{border-color:#a75b32}.ftc-input::placeholder{color:#707079}
+.ftc-attach.listening{background:var(--orange)!important;border-color:var(--orange)!important;color:#fff!important;animation:fvPulse 1.3s infinite}
 .ftc-send{width:40px;height:40px;flex:none;border:0;border-radius:12px;background:var(--orange);color:#1b1009;display:grid;place-items:center;transition:.2s}
 .ftc-send:hover:not(:disabled){background:var(--orange2);transform:translateY(-1px)}.ftc-send:disabled{opacity:.45;cursor:not-allowed}.ftc-send svg{width:18px;height:18px}
 .ftc-foot{text-align:center;font-size:10px;color:#666671;padding:0 14px 9px;background:#101013}
@@ -2653,8 +2657,22 @@ renderProfile();renderGuide();renderPlans();renderMyProgram();renderProgress();f
   </header>
   <div class="ftc-msgs" id="ftc-msgs" aria-live="polite"></div>
   <div class="ftc-chips" id="ftc-chips"></div>
+  <div class="ftc-img-bar" id="ftc-img-bar" hidden>
+    <img id="ftc-img-prev" alt="Seçilen yemek fotoğrafı">
+    <span class="ftc-img-meta" id="ftc-img-meta">Fotoğraf hazır</span>
+    <button type="button" class="ftc-img-rm" id="ftc-img-rm" title="Fotoğrafı kaldır" aria-label="Fotoğrafı kaldır">×</button>
+  </div>
   <form class="ftc-form" id="ftc-form" autocomplete="off">
-    <textarea class="ftc-input" id="ftc-input" rows="1" placeholder="Bir şey sor… (Enter: gönder)" aria-label="Mesajın"></textarea>
+    <button class="ftc-attach" id="ftc-cam-btn" type="button" title="Kamera ile çek" aria-label="Kamera ile fotoğraf çek">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    </button>
+    <button class="ftc-attach" id="ftc-file-btn" type="button" title="Dosyadan fotoğraf seç" aria-label="Dosyadan fotoğraf seç">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    </button>
+    <button class="ftc-attach" id="ftc-mic-btn" type="button" title="Sesli konuş" aria-label="Sesli konuş">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+    </button>
+    <textarea class="ftc-input" id="ftc-input" rows="1" placeholder="Bir şey sor veya yemek fotoğrafı ekle…" aria-label="Mesajın"></textarea>
     <button class="ftc-send" id="ftc-send" type="submit" aria-label="Gönder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
   </form>
   <div class="ftc-foot">Yapay zeka hata yapabilir · tıbbi tavsiye yerine geçmez</div>
@@ -2691,14 +2709,19 @@ renderProfile();renderGuide();renderPlans();renderMyProgram();renderProgress();f
   function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(history.slice(-40)))}catch(e){}}
   function load(){try{var v=JSON.parse(localStorage.getItem(STORE_KEY)||'[]');if(Array.isArray(v))history=v}catch(e){}}
   function scroll(){msgs.scrollTop=msgs.scrollHeight}
-  function add(role,text,cls){
+  var pendingImg=null;
+  function add(role,text,cls,imgUrl){
     var d=document.createElement('div');d.className='ftc-m '+(cls||(role==='user'?'user':'bot'));
-    d.innerHTML=role==='user'?'<p>'+esc(text).replace(/\n/g,'<br>')+'</p>':md(text);
+    var imgHtml=imgUrl?'<img class="ftc-m-img" src="'+imgUrl+'" alt="Eklenen yemek fotoğrafı">':'';
+    d.innerHTML=imgHtml+(role==='user'?'<p>'+esc(text).replace(/\n/g,'<br>')+'</p>':md(text));
     msgs.appendChild(d);scroll();return d;
   }
   function render(){
     msgs.innerHTML='';add('assistant',WELCOME);
-    history.forEach(function(m){add(m.role,m.content)});
+    history.forEach(function(m){
+      var txt=typeof m.content==='string'?m.content:(Array.isArray(m.content)?((m.content.find(function(x){return x.type==='text'})||{}).text||''):'');
+      add(m.role,txt);
+    });
     chips.style.display=history.length?'none':'flex';
   }
   /* Uygulamadaki güncel verileri (profil, program, su, kalori, adım…) modele bağlam olarak ver */
@@ -2795,10 +2818,33 @@ renderProfile();renderGuide();renderPlans();renderMyProgram();renderProgress();f
   }
   function setBusy(b){busy=b;sendBtn.disabled=b;input.disabled=b;if(!b&&panel.classList.contains('open'))input.focus()}
 
+  function setChatImage(dataUrl){
+    pendingImg=dataUrl||null;
+    var bar=$('ftc-img-bar'),prev=$('ftc-img-prev');
+    if(!bar||!prev)return;
+    if(pendingImg){prev.src=pendingImg;bar.hidden=false;}
+    else{prev.removeAttribute('src');bar.hidden=true;}
+  }
+  if($('ftc-img-rm'))$('ftc-img-rm').onclick=function(){setChatImage(null)};
+  if($('ftc-cam-btn'))$('ftc-cam-btn').onclick=function(){
+    if(window.fvPhotoCal&&window.fvPhotoCal.pickCamera){
+      window.fvPhotoCal.pickCamera(function(url){setChatImage(url);input.focus();});
+    }
+  };
+  if($('ftc-file-btn'))$('ftc-file-btn').onclick=function(){
+    if(window.fvPhotoCal&&window.fvPhotoCal.pickFile){
+      window.fvPhotoCal.pickFile(function(url){setChatImage(url);input.focus();});
+    }
+  };
+
   async function ask(text){
-    if(busy||!text.trim())return;
+    var imgToSend=pendingImg;
+    var cleanText=(text||'').trim();
+    if(busy||(!cleanText&&!imgToSend))return;
+    if(!cleanText&&imgToSend)cleanText='Bu fotoğraftaki yiyecekleri analiz edip tahmini kalori, protein, karbonhidrat ve yağ değerlerini hesapla.';
     chips.style.display='none';
-    history.push({role:'user',content:text});save();add('user',text);
+    setChatImage(null);
+    history.push({role:'user',content:cleanText});save();add('user',cleanText,null,imgToSend);
     input.value='';input.style.height='auto';
 
     var token='';
@@ -2814,25 +2860,35 @@ renderProfile();renderGuide();renderPlans();renderMyProgram();renderProgress();f
     var typing=document.createElement('div');typing.className='ftc-m bot ftc-typing';typing.innerHTML='<i></i><i></i><i></i>';
     msgs.appendChild(typing);scroll();
     try{
+      var useVision=!!imgToSend;
+      var msgList=history.slice(-MAX_HISTORY).map(function(m,idx,arr){
+        if(useVision&&idx===arr.length-1&&m.role==='user'){
+          return{role:'user',content:[{type:'text',text:cleanText},{type:'image_url',image_url:{url:imgToSend}}]};
+        }
+        return m;
+      });
       var headers={'Content-Type':'application/json','Authorization':'Bearer '+token};
       if(window.ftSupabaseAnonKey)headers['apikey']=window.ftSupabaseAnonKey;
+      var activeModel=useVision?'qwen/qwen3.8-27b':GROQ_MODEL;
       var res=await fetch(GROQ_URL,{
         method:'POST',
         headers:headers,
         body:JSON.stringify(Object.assign({
-          model:GROQ_MODEL,temperature:0.5,max_tokens:2200,
-          messages:[{role:'system',content:systemPrompt()}].concat(history.slice(-MAX_HISTORY))
-        },/gpt-oss/.test(GROQ_MODEL)?{reasoning_effort:'low'}:{}))
+          model:activeModel,temperature:0.5,max_tokens:2200,
+          messages:[{role:'system',content:systemPrompt()}].concat(msgList)
+        },!useVision&&/gpt-oss/.test(activeModel)?{reasoning_effort:'low'}:{}))
       });
-      var data=await res.json().catch(function(){return {}});
+      var rawBody=await res.text().catch(function(){return ''});
+      var data={};try{data=JSON.parse(rawBody||'{}')}catch(e){}
       if(!res.ok){
-        var msg=(data&&data.error&&(data.error.message||data.error))||data.message||('HTTP '+res.status);
+        var eVal=data&&data.error?(data.error.message||(typeof data.error==='string'?data.error:JSON.stringify(data.error))):'';
+        var msg=eVal||data.message||(rawBody&&rawBody.slice(0,180))||('HTTP '+res.status);
         if(res.status===401)msg='Oturum doğrulanamadı. Çıkış yapıp tekrar giriş yapmayı dene.';
         else if(res.status===404)msg='Supabase üzerinde groq-chat Edge Function bulunamadı.';
         else if(res.status===429)msg='İstek sınırına ulaşıldı. Biraz bekleyip tekrar dene.';
         throw new Error(msg);
       }
-      var reply=(data.reply||(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||'').trim()||'Cevap alınamadı, tekrar dener misin?';
+      var reply=(data.reply||(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||'').replace(/<think>[\s\S]*?<\/think>/gi,'').trim()||'Cevap alınamadı, tekrar dener misin?';
       typing.remove();history.push({role:'assistant',content:reply});save();add('assistant',reply);
     }catch(e){
       typing.remove();history.pop();save();
@@ -2859,6 +2915,53 @@ renderProfile();renderGuide();renderPlans();renderMyProgram();renderProgress();f
   input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(input.value)}});
   input.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,110)+'px'});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))toggle(false)});
+
+  (function(){
+    var micBtn=$('ftc-mic-btn');
+    if(!micBtn)return;
+    var ftcRec=null,ftcListening=false,ftcTimer=null,ftcManual=false,ftcErr=false;
+    function setMic(on){ftcListening=on;micBtn.classList.toggle('listening',on);micBtn.title=on?'Dinleniyor… (durmak için dokun)':'Sesli konuş';}
+    micBtn.onclick=async function(){
+      if(ftcListening&&ftcRec){ftcManual=true;clearTimeout(ftcTimer);try{ftcRec.stop();}catch(e){}return;}
+      var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR){if(typeof toast==='function')toast('Tarayıcın ses tanımayı desteklemiyor (Chrome/Edge/Safari kullan).');return;}
+      if(!window.isSecureContext){if(typeof toast==='function')toast('Mikrofon için HTTPS bağlantısı gerekli.');return;}
+      try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
+      if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+        try{var s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(function(t){t.stop();});}
+        catch(err){if(typeof toast==='function')toast('Mikrofon izni verilmedi. Tarayıcı ayarlarından izin ver.');return;}
+      }
+      ftcRec=new SR();ftcRec.lang='tr-TR';ftcRec.continuous=true;ftcRec.interimResults=true;ftcRec.maxAlternatives=1;
+      var finalTxt='',lastInterim='';ftcManual=false;ftcErr=false;
+      ftcRec.onstart=function(){setMic(true);input.value='';input.placeholder='Dinliyorum… Türkçe konuşabilirsin';};
+      ftcRec.onresult=function(ev){
+        var interim='';finalTxt='';
+        for(var i=0;i<ev.results.length;i++){
+          var tr=ev.results[i][0].transcript;
+          if(ev.results[i].isFinal)finalTxt+=tr+' ';
+          else interim+=tr;
+        }
+        lastInterim=interim;
+        input.value=(finalTxt+interim).trim();
+        input.style.height='auto';input.style.height=Math.min(input.scrollHeight,110)+'px';
+        clearTimeout(ftcTimer);
+        if(input.value){ftcTimer=setTimeout(function(){if(ftcListening&&ftcRec){try{ftcRec.stop();}catch(e){}}},2200);}
+      };
+      ftcRec.onerror=function(ev){
+        ftcErr=true;clearTimeout(ftcTimer);setMic(false);input.placeholder='Bir şey sor veya yemek fotoğrafı ekle…';
+        if(ev.error==='aborted'&&ftcManual)return;
+        var m=ev.error==='not-allowed'||ev.error==='service-not-allowed'?'Mikrofon izni verilmedi.':ev.error==='no-speech'?'Ses algılanamadı, tekrar dene.':'Ses algılanamadı ('+ev.error+').';
+        if(typeof toast==='function')toast(m);
+      };
+      ftcRec.onend=function(){
+        clearTimeout(ftcTimer);setMic(false);input.placeholder='Bir şey sor veya yemek fotoğrafı ekle…';
+        if(ftcErr)return;
+        var q=(finalTxt+' '+lastInterim).trim()||input.value.trim();
+        if(q)ask(q);
+      };
+      try{ftcRec.start();}catch(e){setMic(false);if(typeof toast==='function')toast('Mikrofon başlatılamadı: '+(e.message||e.name));}
+    };
+  })();
 
   load();render();
 })();
@@ -3068,8 +3171,8 @@ ftToggleDone=function(i,j){
    PWA: kurulum + çevrimdışı
    ===================================================== */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
- const reg=()=>navigator.serviceWorker.register('sw.js').catch(()=>{});
- if(document.readyState==='complete')reg();else window.addEventListener('load',reg);
+ navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister())).catch(()=>{});
+ if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{});
 }
 
 /* ---------- bağlantılar ---------- */
@@ -3754,7 +3857,7 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
   if(!window.supabase?.createClient){showMessage('Supabase kütüphanesi yüklenemedi. İnternet bağlantınızı ve CDN erişimini kontrol edin.','error');return;}
   if(SUPABASE_URL==='BURAYA_SUPABASE_PROJECT_URL'||SUPABASE_ANON_KEY==='BURAYA_SUPABASE_ANON_PUBLIC_KEY'){showMessage('Önce dosyanın sonundaki SUPABASE_URL ve SUPABASE_ANON_KEY alanlarını kendi proje bilgilerinizle doldurun.','error');return;}
 
-  const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.ftSupabase=supabase;window.ftSupabaseAnonKey=SUPABASE_ANON_KEY;
+  const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.ftSupabase=supabase;window.ftSupabaseAnonKey=SUPABASE_ANON_KEY;window.ftSupabaseAnonKey=SUPABASE_ANON_KEY;
   form.addEventListener('submit',async(event)=>{
     event.preventDefault();clearMessage();const email=emailInput.value.trim(),password=passwordInput.value;
     submitButton.disabled=true;submitButton.textContent=mode==='login'?'Giriş yapılıyor…':'Hesap oluşturuluyor…';
@@ -3795,137 +3898,133 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
 </script>
 <script>
 (function(){
-  const THEMES = [
-    {id:'orange',  name:'Ateş Turuncusu', bg:'#0b0b0d', panel:'#141417', panel2:'#1b1b20', line:'#29292f', accent:'#f07832', accent2:'#ff9a54', dark:'#d9571e', tint:'#292019', border:'#704126', btnText:'#1b1009', lightBtnText:'#ffffff'},
-    {id:'emerald', name:'Zümrüt Yeşili',  bg:'#080d0b', panel:'#101915', panel2:'#16231d', line:'#22362d', accent:'#10b981', accent2:'#34d399', dark:'#059669', tint:'#122920', border:'#1f5c44', btnText:'#051b12', lightBtnText:'#ffffff'},
-    {id:'ocean',   name:'Okyanus Mavisi', bg:'#080b12', panel:'#111726', panel2:'#172033', line:'#25324d', accent:'#3b82f6', accent2:'#60a5fa', dark:'#2563eb', tint:'#14213a', border:'#28477d', btnText:'#071326', lightBtnText:'#ffffff'},
-    {id:'purple',  name:'Mor Gece',       bg:'#0c0912', panel:'#161121', panel2:'#1f182e', line:'#312747', accent:'#8b5cf6', accent2:'#a78bfa', dark:'#7c3aed', tint:'#221938', border:'#483278', btnText:'#120a24', lightBtnText:'#ffffff'},
-    {id:'ruby',    name:'Yakut Kırmızısı',bg:'#10090b', panel:'#1a1114', panel2:'#24171c', line:'#3b252d', accent:'#ef4444', accent2:'#f87171', dark:'#dc2626', tint:'#30181b', border:'#6e2930', btnText:'#240808', lightBtnText:'#ffffff'},
-    {id:'gold',    name:'Altın Sarısı',   bg:'#0e0c08', panel:'#191610', panel2:'#221e16', line:'#383123', accent:'#eab308', accent2:'#facc15', dark:'#ca8a04', tint:'#2b2412', border:'#66511b', btnText:'#1c1604', lightBtnText:'#1c1604'},
-    {id:'cyan',    name:'Turkuaz',        bg:'#070e10', panel:'#0f1a1e', panel2:'#15252b', line:'#223a42', accent:'#06b6d4', accent2:'#22d3ee', dark:'#0891b2', tint:'#112830', border:'#1c5261', btnText:'#04181c', lightBtnText:'#ffffff'},
-    {id:'pink',    name:'Pembe Neon',     bg:'#10090e', panel:'#1b1018', panel2:'#261722', line:'#3d2436', accent:'#ec4899', accent2:'#f472b6', dark:'#db2777', tint:'#301627', border:'#6e2854', btnText:'#240616', lightBtnText:'#ffffff'},
-    {id:'indigo',  name:'İndigo',         bg:'#090a14', panel:'#121424', panel2:'#191c33', line:'#292d4f', accent:'#6366f1', accent2:'#818cf8', dark:'#4f46e5', tint:'#181a38', border:'#363a7d', btnText:'#090a24', lightBtnText:'#ffffff'},
-    {id:'lime',    name:'Lime Yeşili',    bg:'#090e08', panel:'#121a10', panel2:'#192416', line:'#283b24', accent:'#84cc16', accent2:'#a3e635', dark:'#65a30d', tint:'#1b2912', border:'#3d5e1c', btnText:'#111c05', lightBtnText:'#111c05'},
-    {id:'coral',   name:'Mercan',         bg:'#11090b', panel:'#1c1114', panel2:'#26181c', line:'#3d272d', accent:'#fb7185', accent2:'#fda4af', dark:'#e11d48', tint:'#33171d', border:'#732b3b', btnText:'#24060c', lightBtnText:'#ffffff'},
-    {id:'bronze',  name:'Bakır Bronz',    bg:'#0f0b08', panel:'#1a140f', panel2:'#241c15', line:'#3b2e22', accent:'#d97706', accent2:'#f59e0b', dark:'#b45309', tint:'#2b1e10', border:'#66461d', btnText:'#1c1004', lightBtnText:'#ffffff'}
+  const COLORS = [
+    {id:'orange',  name:'Ateş Turuncusu', d:{bg:'#0b0b0d',panel:'#141417',panel2:'#1b1b20',line:'#29292f',accent:'#f07832',accent2:'#ff9a54',dark:'#d9571e',tint:'#292019',border:'#704126',btn:'#1b1009'}, l:{accent:'#ea580c',accent2:'#c2410c',dark:'#9a3412',tint:'#fff1e6',border:'#fdba74',btn:'#ffffff'}},
+    {id:'emerald', name:'Zümrüt Yeşili',  d:{bg:'#080d0b',panel:'#101915',panel2:'#16231d',line:'#22362d',accent:'#10b981',accent2:'#34d399',dark:'#059669',tint:'#122920',border:'#1f5c44',btn:'#051b12'}, l:{accent:'#059669',accent2:'#047857',dark:'#065f46',tint:'#ecfdf5',border:'#6ee7b7',btn:'#ffffff'}},
+    {id:'ocean',   name:'Okyanus Mavisi', d:{bg:'#080b12',panel:'#111726',panel2:'#172033',line:'#25324d',accent:'#3b82f6',accent2:'#60a5fa',dark:'#2563eb',tint:'#14213a',border:'#28477d',btn:'#071326'}, l:{accent:'#2563eb',accent2:'#1d4ed8',dark:'#1e40af',tint:'#eff6ff',border:'#93c5fd',btn:'#ffffff'}},
+    {id:'purple',  name:'Mor Gece',       d:{bg:'#0c0912',panel:'#161121',panel2:'#1f182e',line:'#312747',accent:'#8b5cf6',accent2:'#a78bfa',dark:'#7c3aed',tint:'#221938',border:'#483278',btn:'#120a24'}, l:{accent:'#7c3aed',accent2:'#6d28d9',dark:'#5b21b6',tint:'#f5f3ff',border:'#c4b5fd',btn:'#ffffff'}},
+    {id:'ruby',    name:'Yakut Kırmızısı',d:{bg:'#10090b',panel:'#1a1114',panel2:'#24171c',line:'#3b252d',accent:'#ef4444',accent2:'#f87171',dark:'#dc2626',tint:'#30181b',border:'#6e2930',btn:'#240808'}, l:{accent:'#dc2626',accent2:'#b91c1c',dark:'#991b1b',tint:'#fef2f2',border:'#fca5a5',btn:'#ffffff'}},
+    {id:'gold',    name:'Altın Sarısı',   d:{bg:'#0e0c08',panel:'#191610',panel2:'#221e16',line:'#383123',accent:'#eab308',accent2:'#facc15',dark:'#ca8a04',tint:'#2b2412',border:'#66511b',btn:'#1c1604'}, l:{accent:'#d97706',accent2:'#b45309',dark:'#92400e',tint:'#fffbeb',border:'#fcd34d',btn:'#ffffff'}},
+    {id:'cyan',    name:'Turkuaz',        d:{bg:'#070e10',panel:'#0f1a1e',panel2:'#15252b',line:'#223a42',accent:'#06b6d4',accent2:'#22d3ee',dark:'#0891b2',tint:'#112830',border:'#1c5261',btn:'#04181c'}, l:{accent:'#0891b2',accent2:'#0e7490',dark:'#155e75',tint:'#ecfeff',border:'#67e8f9',btn:'#ffffff'}},
+    {id:'pink',    name:'Pembe Neon',     d:{bg:'#10090e',panel:'#1b1018',panel2:'#261722',line:'#3d2436',accent:'#ec4899',accent2:'#f472b6',dark:'#db2777',tint:'#301627',border:'#6e2854',btn:'#240616'}, l:{accent:'#db2777',accent2:'#be185d',dark:'#9d174d',tint:'#fdf2f8',border:'#f9a8d4',btn:'#ffffff'}},
+    {id:'indigo',  name:'İndigo',         d:{bg:'#080914',panel:'#111326',panel2:'#181b36',line:'#282d54',accent:'#6366f1',accent2:'#818cf8',dark:'#4f46e5',tint:'#171a3b',border:'#3730a3',btn:'#0a0b24'}, l:{accent:'#4f46e5',accent2:'#4338ca',dark:'#3730a3',tint:'#eef2ff',border:'#a5b4fc',btn:'#ffffff'}},
+    {id:'lime',    name:'Limon Yeşili',   d:{bg:'#090d07',panel:'#121a0e',panel2:'#192413',line:'#283820',accent:'#84cc16',accent2:'#a3e635',dark:'#65a30d',tint:'#1b2912',border:'#3f6212',btn:'#101a05'}, l:{accent:'#65a30d',accent2:'#4d7c0f',dark:'#3f6212',tint:'#f7fee7',border:'#bef264',btn:'#ffffff'}},
+    {id:'teal',    name:'Deniz Yeşili',   d:{bg:'#070d0c',panel:'#0f1a18',panel2:'#152422',line:'#223834',accent:'#14b8a6',accent2:'#2dd4bf',dark:'#0d9488',tint:'#112926',border:'#115e59',btn:'#041a17'}, l:{accent:'#0d9488',accent2:'#0f766e',dark:'#115e59',tint:'#f0fdfa',border:'#5eead4',btn:'#ffffff'}},
+    {id:'coral',   name:'Mercan',         d:{bg:'#100a0b',panel:'#1b1214',panel2:'#25191b',line:'#3d282c',accent:'#fb7185',accent2:'#fda4af',dark:'#e11d48',tint:'#2e161b',border:'#881337',btn:'#24080e'}, l:{accent:'#e11d48',accent2:'#be123c',dark:'#9f1239',tint:'#fff1f2',border:'#fda4af',btn:'#ffffff'}}
   ];
   const KEY = 'fitvibe_theme';
-  const MODE_KEY = 'fitvibe_mode';
-  let currentTheme = 'orange';
-  let currentMode = 'dark';
-
   let styleEl = document.getElementById('fvThemeStyle');
   if(!styleEl){
     styleEl = document.createElement('style');
     styleEl.id = 'fvThemeStyle';
     document.head.appendChild(styleEl);
   }
+  let curState = { mode:'dark', color:'orange' };
 
-  function applyTheme(id, mode){
-    if(id) currentTheme = id;
-    if(mode) currentMode = mode;
-    const t = THEMES.find(x => x.id === currentTheme) || THEMES[0];
-    const isLight = currentMode === 'light';
-
-    const bg = isLight ? '#f4f6f9' : t.bg;
-    const panel = isLight ? '#ffffff' : t.panel;
-    const panel2 = isLight ? '#eef1f6' : t.panel2;
-    const line = isLight ? '#dce1ea' : t.line;
-    const textCol = isLight ? '#111827' : '#f5f5f6';
-    const mutedCol = isLight ? '#5b6472' : '#96969f';
-    const accent = t.accent;
-    const accentText = isLight ? t.dark : t.accent2;
-    const tint = isLight ? (t.accent + '1a') : t.tint;
-    const tintBorder = isLight ? (t.accent + '55') : t.border;
-    const btnText = isLight ? t.lightBtnText : t.btnText;
+  function applyTheme(next){
+    if(typeof next === 'string'){ curState.color = next; }
+    else if(next){ curState = { mode: next.mode ? (next.mode === 'light' ? 'light' : 'dark') : curState.mode, color: next.color || curState.color }; }
+    const c = COLORS.find(x => x.id === curState.color) || COLORS[0];
+    const isLight = curState.mode === 'light';
+    const p = isLight ? c.l : c.d;
+    const bg = isLight ? '#f4f6fa' : c.d.bg;
+    const panel = isLight ? '#ffffff' : c.d.panel;
+    const panel2 = isLight ? '#eef2f7' : c.d.panel2;
+    const line = isLight ? '#dce2ec' : c.d.line;
+    const text = isLight ? '#14171f' : '#f5f5f6';
+    const muted = isLight ? '#5c6577' : '#96969f';
+    const green = isLight ? '#15803d' : '#8bd6a2';
+    const red = isLight ? '#dc2626' : '#f17b7b';
 
     const r = document.documentElement.style;
     r.setProperty('--bg', bg);
     r.setProperty('--panel', panel);
     r.setProperty('--panel2', panel2);
     r.setProperty('--line', line);
-    r.setProperty('--text', textCol);
-    r.setProperty('--muted', mutedCol);
-    r.setProperty('--orange', accent);
-    r.setProperty('--orange2', accentText);
+    r.setProperty('--text', text);
+    r.setProperty('--muted', muted);
+    r.setProperty('--green', green);
+    r.setProperty('--red', red);
+    r.setProperty('--orange', p.accent);
+    r.setProperty('--orange2', p.accent2);
 
     const meta = document.querySelector('meta[name="theme-color"]');
     if(meta) meta.setAttribute('content', bg);
 
-    const lightExtra = isLight ? `
-      .sidebar{background:#ffffff!important;border-right:1px solid ${line}!important}
-      .bottom-bar{background:#ffffffee!important;border-top:1px solid ${line}!important}
-      .date-chip,.icon-btn,.row-item,.step-item,.fx-it,.field,.modal,.toast,.knowledge-card,.exercise-library-note,.coach-panel,.ft-auth-card,.ft-auth-field input,.set-table input{background:${panel}!important;color:${textCol}!important;border-color:${line}!important}
-      .row-item,.step-item,.fx-it{background:${panel2}!important}
-      .nav button{color:#4b5563!important}
-      .nav-group>summary{color:#1f2937!important}
-      .nav-group>summary:hover{background:${panel2}!important}
-      .callout{background:${panel2}!important;color:${textCol}!important}
-      .bar,.ring{background:${line}!important}
-      .ring{background:conic-gradient(${accent} 0 var(--p,68%),${line} 0 100%)}
-      .ft-user-email{color:#374151!important}
-      .ft-auth-tabs{background:${panel2}!important;border-color:${line}!important}
-      .ft-auth-tabs button:not(.active){color:#4b5563!important}
-      .ft-auth-field label{color:#374151!important}
-      .ftc-panel{background:#ffffff!important;border-color:${line}!important;color:${textCol}!important}
-      .ftc-msg.bot{background:${panel2}!important;color:${textCol}!important}
-      .ftc-in{background:${panel2}!important;color:${textCol}!important;border-color:${line}!important}
-      .exercise-art{background:radial-gradient(circle at 70% 25%,${accent}30,${panel2} 65%,${panel})!important}
-      .plan-card .plan-bottom{color:${mutedCol}!important}
-    ` : `
-      .sidebar{background:${bg}!important}
-    `;
+    const lightOverrides = isLight ? `
+      html,body{color:${text}!important;background:${bg}!important}
+      .sidebar,.bottom-bar{background:${panel}!important;border-color:${line}!important}
+      .nav button,.bottom-bar button{color:${muted}!important}
+      .nav button:hover{background:${panel2}!important;color:${text}!important}
+      .card,.knowledge-card,.modal,.fv-cam-modal,.prpk,.ft-auth-card,.coach-panel,.ftc-panel{background:${panel}!important;border-color:${line}!important;color:${text}!important}
+      .row-item,.step-item,.cd-paths button,.cd-day,.cd-opt,.wk-day,.pr-row,.pr-chip,.pr-goal,.prpk-item,.coach-point,.coach-result-card,.ft-ex,.ftc-m.bot{background:${panel2}!important;border-color:${line}!important;color:${text}!important}
+      .field,.ft-auth-field input,.coach-field select,.ft-num,.ft-ck,.cd-tabs,.cd-live,.cd-chip,.v5-chip,.v5-meal,.v5-cat,.wk-tile,.cardio-chart-wrap,.ftc-input,.ftc-attach,.ftc-img-bar,.ft-auth-tabs,.ft-auth-message,details.know{background:${bg}!important;border-color:${line}!important;color:${text}!important}
+      .ft-num input{color:${text}!important}
+      .ft-ring::before{background:${panel}!important}
+      .ft-ring{background:conic-gradient(${p.accent} calc(var(--p)*1%),${line} 0)!important}
+      .cardio-progress-track,.cardio-chart-track{background:${line}!important}
+      .cardio-chart-fill{background:linear-gradient(180deg,${p.accent},${p.dark})!important}
+      .ft-user-email{color:${text}!important}
+      .ft-user-dropdown,.fv-theme-dropdown,.toast{background:${panel}!important;border-color:${line}!important;color:${text}!important;box-shadow:0 12px 32px rgba(15,23,42,.14)!important}
+      .fv-ai-err{background:#fef2f2!important;border-color:#fecaca!important;color:#b91c1c!important}
+      .hint,.wk-nudge,.v5-pick,.steps-card{background:${p.tint}!important;border-color:${p.border}!important;color:${text}!important}
+      .ftc-m.user{background:${p.accent}!important;color:${p.btn}!important}
+      .ft-auth-tabs button{color:${muted}!important}
+      .ft-auth-tabs button.active{color:${p.btn}!important}
+      .coach-backdrop{background:rgba(244,246,250,.88)!important}
+      .coach-close{background:${panel2}!important;color:${text}!important}
+      #ftAuthGate{background:radial-gradient(ellipse at 15% 10%,${p.tint} 0,transparent 50%),${bg}!important}
+      .water-cup{background:${panel2}!important;border-color:${p.border}!important;color:${text}!important}
+      .fv-theme-mode.active{color:${p.btn}!important}
+    ` : '';
 
     styleEl.textContent = `
-      body{background:${bg}!important;color:${textCol}!important}
-      ${lightExtra}
-      .brand-mark,.ft-auth-mark{background:linear-gradient(145deg,${t.accent2},${t.dark})!important;color:${t.btnText}!important;box-shadow:0 7px 25px ${accent}33!important}
-      .btn:not(.secondary):not(.ghost):not(.danger),.ft-auth-submit,.ft-auth-tabs button.active{background:${accent}!important;color:${btnText}!important}
-      .btn:not(.secondary):not(.ghost):not(.danger):hover{background:${t.accent2}!important}
-      .btn.secondary{background:${panel2}!important;color:${textCol}!important;border-color:${line}!important}
-      .btn.ghost{background:transparent!important;color:${accentText}!important;border-color:${tintBorder}!important}
-      .nav button:hover,.nav button.active{background:${tint}!important;color:${accentText}!important}
-      .stat-icon,.pill,.tag,.ft-top-avatar,.avatar,.step-num{background:${tint}!important;color:${accentText}!important;border-color:${tintBorder}!important}
-      .step-item.done .step-num{background:${isLight?'#dcfce7':'#1f3a29'}!important;color:${isLight?'#15803d':'var(--green)'}!important}
-      .workout-feature,.steps-card{background:linear-gradient(120deg,${tint},${panel} 65%,${panel2})!important;border-color:${tintBorder}!important}
-      .workout-feature .today-target{color:${accentText}!important}
-      .step-item:hover,.field:focus,.ft-auth-field input:focus,.plan-card:hover,.fx-it:hover{border-color:${accent}!important}
-      .fx-it.on,.fx-panel{border-color:${accent}!important;background:${tint}!important}
-      .ft-req-banner{background:${tint}!important;border-color:${tintBorder}!important;color:${accentText}!important}
-      .chart-bar{background:linear-gradient(180deg,${t.accent2},${t.dark})!important}
-      .ftc-fab{background:linear-gradient(145deg,${t.accent2},${t.dark})!important;color:${t.btnText}!important}
-      .fv-mode-btn.active{background:${accent}!important;color:${btnText}!important}
+      body,.sidebar{background:${bg}!important}
+      .brand-mark,.ft-auth-mark{background:linear-gradient(145deg,${p.accent2},${p.dark})!important;color:${p.btn}!important;box-shadow:0 7px 25px ${p.accent}33!important}
+      .btn:not(.secondary):not(.ghost):not(.danger),.ft-auth-submit,.ft-auth-tabs button.active{background:${p.accent}!important;color:${p.btn}!important}
+      .btn:not(.secondary):not(.ghost):not(.danger):hover{background:${p.accent2}!important}
+      .btn.secondary{background:${panel2}!important;color:${text}!important;border-color:${line}!important}
+      .btn.ghost{background:transparent!important;color:${p.accent2}!important;border-color:${p.border}!important}
+      .nav button:hover,.nav button.active{background:${p.tint}!important;color:${p.accent2}!important}
+      .stat-icon,.pill,.tag,.ft-top-avatar,.avatar{background:${p.tint}!important;color:${p.accent2}!important;border-color:${p.border}!important}
+      .workout-feature{background:linear-gradient(120deg,${p.tint},${panel} 65%,${panel2})!important;border-color:${p.border}!important}
+      .workout-feature .today-target{color:${p.accent2}!important}
+      .fv-ai-card{background:linear-gradient(135deg,${p.tint},${panel} 55%)!important;border-color:${p.border}!important}
+      .fv-ai-badge{background:${p.accent}!important;color:${p.btn}!important}
+      .chart-bar{background:linear-gradient(180deg,${p.accent2},${p.dark})!important}
+      .ftc-fab{background:linear-gradient(145deg,${p.accent2},${p.dark})!important;color:${p.btn}!important}
+      .field:focus,.ft-auth-field input:focus,.plan-card:hover,.fx-it:hover{border-color:${p.accent}!important}
+      .fx-it.on,.fx-panel{border-color:${p.accent}!important;background:${p.tint}!important}
+      .ft-req-banner{background:${p.tint}!important;border-color:${p.border}!important;color:${p.accent2}!important}
+      .steps-card{background:linear-gradient(120deg,${p.tint},${panel} 70%)!important;border-color:${p.border}!important}
+      .step-item:not(.done) .step-num{background:${p.tint}!important;color:${p.accent2}!important;border:1px solid ${p.border}!important}
+      #dashSteps{color:${p.accent2}!important}
+      #dashStepsBar,.bar>span{background:linear-gradient(90deg,${p.accent},${p.accent2})!important}
+      .fv-theme-mode.active{background:${p.accent}!important;color:${p.btn}!important}
+      ${lightOverrides}
     `;
-
-    try{
-      localStorage.setItem(KEY, t.id);
-      localStorage.setItem(MODE_KEY, currentMode);
-    }catch(e){}
-    renderUI(t.id, currentMode);
+    try{ localStorage.setItem(KEY, JSON.stringify(curState)); }catch(e){}
+    renderList();
   }
 
-  function renderUI(activeId, activeMode){
-    document.querySelectorAll('.fv-mode-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.mode === activeMode);
+  function renderList(){
+    document.querySelectorAll('#fvThemeModes .fv-theme-mode').forEach(b => {
+      b.classList.toggle('active', b.dataset.mode === curState.mode);
     });
     const list = document.getElementById('fvThemeList');
     if(!list) return;
-    list.innerHTML = THEMES.map(t => {
-      const on = t.id === activeId;
-      return `<button type="button" class="fv-theme-opt${on?' active':''}" data-theme="${t.id}" role="menuitem"><span class="fv-theme-dot" style="background:${t.accent}"></span><span>${t.name}</span>${on?'<span class="fv-theme-check">✓</span>':''}</button>`;
+    const isLight = curState.mode === 'light';
+    list.innerHTML = COLORS.map(c => {
+      const on = c.id === curState.color;
+      const dotColor = isLight ? c.l.accent : c.d.accent;
+      return `<button type="button" class="fv-theme-opt${on?' active':''}" data-theme="${c.id}" role="menuitem"><span class="fv-theme-dot" style="background:${dotColor}"></span><span>${c.name}</span>${on?'<span class="fv-theme-check">✓</span>':''}</button>`;
     }).join('');
     list.querySelectorAll('.fv-theme-opt').forEach(btn => {
       btn.addEventListener('click', () => {
-        applyTheme(btn.dataset.theme, currentMode);
+        applyTheme({ color: btn.dataset.theme });
       });
     });
   }
-
-  document.querySelectorAll('.fv-mode-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      applyTheme(currentTheme, btn.dataset.mode);
-    });
-  });
 
   const btn = document.getElementById('fvThemeBtn');
   const dd = document.getElementById('fvThemeDropdown');
@@ -3934,6 +4033,12 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
     dd.hidden = true;
     btn.setAttribute('aria-expanded','false');
   }
+  document.querySelectorAll('#fvThemeModes .fv-theme-mode').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      applyTheme({ mode: b.dataset.mode });
+    });
+  });
   if(btn && dd){
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -3952,11 +4057,1188 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
     });
   }
 
+  let saved = { mode:'dark', color:'orange' };
   try{
-    currentTheme = localStorage.getItem(KEY) || 'orange';
-    currentMode = localStorage.getItem(MODE_KEY) || 'dark';
+    const raw = localStorage.getItem(KEY);
+    if(raw){
+      if(raw.startsWith('{')) saved = JSON.parse(raw);
+      else saved = { mode:'dark', color: raw };
+    }
   }catch(e){}
-  applyTheme(currentTheme, currentMode);
+  applyTheme(saved);
 })();
 </script>
+
+<!-- ===== FITVIBE AI FOTOĞRAFTAN KALORİ HESAPLAYICI ===== -->
+<style>
+.fv-ai-card{border:1px solid #58331f;background:linear-gradient(135deg,#211610,var(--panel) 55%);margin-bottom:14px}
+.fv-ai-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.fv-ai-head.is-collapsed{margin-bottom:0}
+.fv-ai-title{cursor:pointer}
+.fv-ai-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fv-ai-title{display:flex;align-items:center;gap:10px}
+.fv-ai-badge{width:38px;height:38px;border-radius:12px;background:var(--orange);color:#1b1009;display:grid;place-items:center;flex:none}
+.fv-ai-title h2{margin:0;font-size:17px}
+.fv-ai-title p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.fv-ai-drop{border:1.5px dashed var(--line);border-radius:15px;background:var(--bg);padding:18px;text-align:center;transition:.2s;display:grid;gap:12px;justify-items:center}
+.fv-ai-drop.drag{border-color:var(--orange);background:var(--panel2)}
+.fv-ai-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.fv-ai-btns .btn{display:inline-flex;align-items:center;gap:8px}
+.fv-ai-preview-wrap{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:16px;align-items:start}
+.fv-ai-imgbox{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.fv-ai-imgbox img{display:block;width:100%;max-height:220px;object-fit:cover}
+.fv-ai-imgrm{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:1px solid #fff3;background:#000a;color:#fff;font-size:18px;line-height:1;display:grid;place-items:center}
+.fv-ai-controls{display:grid;gap:10px}
+.fv-ai-results{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.fv-ai-item{display:grid;grid-template-columns:minmax(140px,1.5fr) repeat(3,minmax(64px,.7fr)) auto auto;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.fv-ai-item input{width:100%;min-width:0}
+.fv-ai-item-lbl{font-size:10px;color:var(--muted);display:block;margin-bottom:3px}
+.fv-ai-kcal-pill{font-weight:850;color:var(--orange2);font-size:13px;white-space:nowrap;text-align:right;min-width:74px}
+.fv-ai-sum{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.fv-ai-sum-vals{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
+.fv-ai-sum-vals b{font-size:20px;color:var(--orange2)}
+.fv-ai-note{font-size:12px;color:var(--muted);background:var(--panel2);border-left:3px solid var(--orange);padding:9px 12px;border-radius:8px;line-height:1.55}
+.fv-ai-err{font-size:12.5px;color:#ffaaaa;background:#301b1e;border:1px solid #653036;padding:11px 13px;border-radius:12px;line-height:1.55}
+.fv-ai-spin{display:inline-block;width:15px;height:15px;border:2px solid #1b100944;border-top-color:#1b1009;border-radius:50%;animation:fvSpin .7s linear infinite}
+@keyframes fvSpin{to{transform:rotate(360deg)}}
+.fv-cam-backdrop{position:fixed;inset:0;background:#000d;z-index:95;display:none;align-items:center;justify-content:center;padding:16px}
+.fv-cam-backdrop.open{display:flex}
+.fv-cam-modal{width:min(540px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px}
+.fv-cam-head{display:flex;align-items:center;justify-content:space-between}
+.fv-cam-head h3{margin:0;font-size:16px}
+.fv-cam-video-wrap{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3;display:grid;place-items:center}
+.fv-cam-video-wrap video{width:100%;height:100%;object-fit:cover}
+.fv-cam-actions{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+/* Sohbet kutusu fotoğraf eki stilleri */
+.ftc-img-bar{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);background:#16161b}
+.ftc-img-bar[hidden]{display:none!important}
+.ftc-img-bar img{width:42px;height:42px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
+.ftc-img-meta{flex:1;font-size:12px;color:var(--muted)}
+.ftc-img-rm{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:16px;line-height:1}
+.ftc-attach{width:38px;height:40px;flex:none;border:1px solid var(--line);border-radius:12px;background:#16161b;color:#c7c7ce;display:grid;place-items:center;transition:.2s}
+.ftc-attach:hover{border-color:var(--orange);color:var(--orange2)}
+.ftc-attach svg{width:18px;height:18px}
+.ftc-m-img{display:block;max-width:100%;max-height:180px;border-radius:10px;margin-bottom:8px;object-fit:cover}
+@media(max-width:720px){
+  .fv-ai-preview-wrap{grid-template-columns:1fr}
+  .fv-ai-item{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .fv-ai-item .fv-ai-name-col{grid-column:1/-1}
+  .fv-ai-kcal-pill{grid-column:1/3;text-align:left}
+}
+</style>
+
+<input type="file" id="fvPhotoFileInput" accept="image/*" hidden>
+<input type="file" id="fvPhotoCameraInput" accept="image/*" capture="environment" hidden>
+
+<div class="fv-cam-backdrop" id="fvCamBackdrop" role="dialog" aria-modal="true" aria-labelledby="fvCamTitle">
+  <div class="fv-cam-modal">
+    <div class="fv-cam-head">
+      <h3 id="fvCamTitle">Kamera ile fotoğraf çek</h3>
+      <button type="button" class="icon-btn" id="fvCamCloseBtn" aria-label="Kapat">×</button>
+    </div>
+    <div class="fv-cam-video-wrap">
+      <video id="fvCamVideo" autoplay playsinline muted></video>
+    </div>
+    <div class="fv-cam-actions">
+      <button type="button" class="btn secondary smallbtn" id="fvCamFlipBtn">Kamera değiştir</button>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn secondary" id="fvCamCancelBtn">Vazgeç</button>
+        <button type="button" class="btn" id="fvCamSnapBtn">Fotoğraf çek</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var GROQ_EDGE_URL = 'https://hzmotnxoegsqumrnkgtx.supabase.co/functions/v1/groq-chat';
+  var VISION_MODEL = 'qwen/qwen3.8-27b';
+
+  var state = {
+    imageDataUrl: null,
+    hint: '',
+    loading: false,
+    error: '',
+    result: null,
+    mealType: 'Öğle yemeği',
+    collapsed: true
+  };
+
+  var camStream = null;
+  var camFacing = 'environment';
+  var activeCallback = null;
+
+  function getEl(id){ return document.getElementById(id); }
+  function escHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function numVal(v){
+    if(typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).replace(',', '.').replace(/[^0-9.\-]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function round1(v){ return Math.round(numVal(v)*10)/10; }
+  function calcKcal(p,c,f){ return Math.round((Number(p)||0)*4 + (Number(c)||0)*4 + (Number(f)||0)*9); }
+
+  function resizeImageFile(file, cb){
+    if(!file || ((!file.type || !file.type.startsWith('image/')) && !/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(file.name || ''))){
+      if(typeof toast === 'function') toast('Lütfen geçerli bir fotoğraf dosyası seç.');
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      var img = new Image();
+      img.onload = function(){
+        var maxSide = 1024;
+        var w = img.width, h = img.height;
+        if(w > maxSide || h > maxSide){
+          if(w >= h){ h = Math.round(h * maxSide / w); w = maxSide; }
+          else { w = Math.round(w * maxSide / h); h = maxSide; }
+        }
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        var dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+        cb(dataUrl);
+      };
+      img.onerror = function(){
+        if(typeof toast === 'function') toast('Fotoğraf okunamadı.');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function stopCamera(){
+    if(camStream){
+      try{ camStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+      camStream = null;
+    }
+    var v = getEl('fvCamVideo');
+    if(v) v.srcObject = null;
+    var bd = getEl('fvCamBackdrop');
+    if(bd) bd.classList.remove('open');
+  }
+
+  async function startCameraStream(){
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      return false;
+    }
+    try{
+      if(camStream){
+        camStream.getTracks().forEach(function(t){ t.stop(); });
+      }
+      camStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: camFacing }, width: { ideal: 1280 }, height: { ideal: 960 } },
+        audio: false
+      });
+      var v = getEl('fvCamVideo');
+      if(v){
+        v.srcObject = camStream;
+        await v.play().catch(function(){});
+      }
+      var bd = getEl('fvCamBackdrop');
+      if(bd) bd.classList.add('open');
+      return true;
+    }catch(e){
+      stopCamera();
+      return false;
+    }
+  }
+
+  async function pickCamera(onDone){
+    activeCallback = onDone;
+    var ok = await startCameraStream();
+    if(!ok){
+      var camIn = getEl('fvPhotoCameraInput');
+      if(camIn){ camIn.value = ''; camIn.click(); }
+    }
+  }
+
+  function pickFile(onDone){
+    activeCallback = onDone;
+    var fileIn = getEl('fvPhotoFileInput');
+    if(fileIn){ fileIn.value = ''; fileIn.click(); }
+  }
+
+  function bindGlobalInputs(){
+    var fileIn = getEl('fvPhotoFileInput');
+    var camIn = getEl('fvPhotoCameraInput');
+    function handleInput(e){
+      var f = e.target.files && e.target.files[0];
+      if(!f) return;
+      resizeImageFile(f, function(url){
+        if(typeof activeCallback === 'function'){
+          var cb = activeCallback;
+          activeCallback = null;
+          cb(url);
+        }
+      });
+    }
+    if(fileIn) fileIn.addEventListener('change', handleInput);
+    if(camIn) camIn.addEventListener('change', handleInput);
+
+    var closeBtn = getEl('fvCamCloseBtn');
+    var cancelBtn = getEl('fvCamCancelBtn');
+    var flipBtn = getEl('fvCamFlipBtn');
+    var snapBtn = getEl('fvCamSnapBtn');
+    var bd = getEl('fvCamBackdrop');
+
+    if(closeBtn) closeBtn.onclick = stopCamera;
+    if(cancelBtn) cancelBtn.onclick = stopCamera;
+    if(bd) bd.addEventListener('click', function(e){ if(e.target === bd) stopCamera(); });
+    if(flipBtn) flipBtn.onclick = async function(){
+      camFacing = camFacing === 'environment' ? 'user' : 'environment';
+      await startCameraStream();
+    };
+    if(snapBtn) snapBtn.onclick = function(){
+      var v = getEl('fvCamVideo');
+      if(!v || !v.videoWidth) return;
+      var maxSide = 1024;
+      var w = v.videoWidth, h = v.videoHeight;
+      if(w > maxSide || h > maxSide){
+        if(w >= h){ h = Math.round(h * maxSide / w); w = maxSide; }
+        else { w = Math.round(w * maxSide / h); h = maxSide; }
+      }
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(v, 0, 0, w, h);
+      var url = c.toDataURL('image/jpeg', 0.85);
+      stopCamera();
+      if(typeof activeCallback === 'function'){
+        var cb = activeCallback;
+        activeCallback = null;
+        cb(url);
+      }
+    };
+  }
+
+  function setCardImage(url){
+    state.imageDataUrl = url;
+    state.error = '';
+    state.result = null;
+    if(url) state.collapsed = false;
+    renderCard();
+  }
+
+  function parseAiJson(rawText){
+    var txt = String(rawText || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+    var fence = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if(fence) txt = fence[1].trim();
+    var start = txt.indexOf('{'), end = txt.lastIndexOf('}');
+    if(start > -1 && end > start) txt = txt.slice(start, end + 1);
+    var parsed = JSON.parse(txt);
+    var items = Array.isArray(parsed.items) ? parsed.items : [];
+    items = items.map(function(it){
+      var p = round1(it.pro != null ? it.pro : it.protein);
+      var c = round1(it.carb != null ? it.carb : it.carbs);
+      var f = round1(it.fat);
+      var cal = Math.round(numVal(it.cal != null ? it.cal : it.calories) || calcKcal(p, c, f));
+      return {
+        name: String(it.name || 'Yiyecek').trim(),
+        portion: String(it.portion || '1 porsiyon').trim(),
+        pro: p, carb: c, fat: f,
+        cal: cal > 0 ? cal : calcKcal(p, c, f)
+      };
+    }).filter(function(it){ return it.name; });
+    if(!items.length) throw new Error('Fotoğrafta yemek tespit edilemedi.');
+    return {
+      items: items,
+      note: String(parsed.note || 'Değerler görsel porsiyon tahminidir; gerekirse satırları düzenleyebilirsin.').trim(),
+      confidence: String(parsed.confidence || 'Orta').trim()
+    };
+  }
+
+  async function analyzePhoto(){
+    if(!state.imageDataUrl || state.loading) return;
+    state.loading = true;
+    state.error = '';
+    renderCard();
+
+    var prompt = 'Sen uzman bir beslenme ve kalori analizi yapay zekasısın. Verilen yemek fotoğrafını dikkatlice incele.\n' +
+      (state.hint.trim() ? 'Kullanıcının ek notu: "' + state.hint.trim() + '".\n' : '') +
+      'Tabaktaki veya fotoğraftaki her yiyeceği/içeceği ayrı ayrı tespit et, porsiyonunu tahmin et ve protein, karbonhidrat, yağ (gram) ile kalori (kcal) değerlerini hesapla.\n' +
+      'SADECE geçerli JSON döndür, başka hiçbir açıklama metni yazma. Şema:\n' +
+      '{"items":[{"name":"Yemek adı (Türkçe)","portion":"Tahmini porsiyon (örn. 150 g veya 1 kase)","pro":0,"carb":0,"fat":0,"cal":0}],"confidence":"Yüksek|Orta|Düşük","note":"Kısa Türkçe porsiyon/analiz notu"}';
+
+    var messages = [{
+      role: 'user',
+      content: [
+        { type: 'text', text: prompt },
+        { type: 'image_url', image_url: { url: state.imageDataUrl } }
+      ]
+    }];
+
+    try{
+      var token = '';
+      try{
+        var sessRes = window.ftSupabase ? await window.ftSupabase.auth.getSession() : null;
+        token = sessRes && sessRes.data && sessRes.data.session ? sessRes.data.session.access_token : '';
+      }catch(e){}
+      if(!token){
+        throw new Error('Fotoğraf analizi için önce hesabınla oturum açmalısın.');
+      }
+      var headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
+      if(window.ftSupabaseAnonKey) headers['apikey'] = window.ftSupabaseAnonKey;
+      var res = await fetch(GROQ_EDGE_URL, {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify({ model: VISION_MODEL, temperature: 0.2, max_tokens: 1200, messages: messages })
+      });
+
+      var rawBody = await res.text().catch(function(){ return ''; });
+      var data = {};
+      try{ data = JSON.parse(rawBody || '{}'); }catch(e){}
+      if(!res.ok){
+        var eVal = data && data.error ? (data.error.message || (typeof data.error === 'string' ? data.error : JSON.stringify(data.error))) : '';
+        var errMsg = eVal || data.message || (rawBody && rawBody.slice(0, 200)) || ('HTTP ' + res.status);
+        if(res.status === 401) errMsg = 'Oturum doğrulanamadı. Çıkış yapıp tekrar giriş yapmayı dene.';
+        else if(res.status === 429) errMsg = 'İstek sınırına ulaşıldı. Biraz bekleyip tekrar dene.';
+        throw new Error(errMsg);
+      }
+      var reply = (data.reply || (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '').trim();
+      if(!reply) throw new Error('Modelden boş yanıt döndü.');
+      state.result = parseAiJson(reply);
+    }catch(err){
+      var m = err && err.message ? err.message : 'Analiz sırasında bir hata oluştu.';
+      if(m === 'Failed to fetch') m = 'Bağlantı kurulamadı. İnternet bağlantını kontrol et.';
+      state.error = m;
+    }finally{
+      state.loading = false;
+      renderCard();
+    }
+  }
+
+  function addAnalyzedToMeals(){
+    if(!state.result || !state.result.items.length) return;
+    var mtSel = getEl('fType');
+    if(mtSel) mtSel.value = state.mealType;
+    var count = 0;
+    state.result.items.forEach(function(it){
+      var label = it.portion ? (it.name + ' (' + it.portion + ')') : it.name;
+      var cal = calcKcal(it.pro, it.carb, it.fat) || it.cal;
+      if(typeof addMeal === 'function'){
+        addMeal({ name: label, pro: it.pro, carb: it.carb, fat: it.fat, cal: cal, qty: 1 });
+        count++;
+      }
+    });
+    if(count){
+      state.imageDataUrl = null;
+      state.result = null;
+      state.hint = '';
+      if(typeof toast === 'function') toast(count + ' yiyecek ' + state.mealType + ' öğününe eklendi.');
+      renderCard();
+    }
+  }
+
+  function renderCard(){
+    var card = getEl('fvAiCalorieCard');
+    if(!card) return;
+    var mtOpts = ['Kahvaltı','Öğle yemeği','Akşam yemeği','Ara öğün'];
+
+    var bodyHtml = '';
+    if(!state.imageDataUrl){
+      bodyHtml = '<div class="fv-ai-drop" id="fvAiDrop">' +
+        '<svg class="i" viewBox="0 0 24 24" style="width:36px;height:36px;color:var(--orange2)"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>' +
+        '<div><b>Yemeğinin fotoğrafını çek veya yükle</b><div class="muted small">AI tabaktaki yiyecekleri tanır, kalori ve makrolarını hesaplar. Sürükleyip bırakabilirsin.</div></div>' +
+        '<div class="fv-ai-btns">' +
+          '<button type="button" class="btn" id="fvAiCamBtn"><svg class="i" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Kamera ile çek</button>' +
+          '<button type="button" class="btn secondary" id="fvAiFileBtn"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Dosyadan seç</button>' +
+        '</div>' +
+      '</div>';
+    } else {
+      bodyHtml = '<div class="fv-ai-preview-wrap">' +
+        '<div class="fv-ai-imgbox"><img src="' + state.imageDataUrl + '" alt="Yemek fotoğrafı"><button type="button" class="fv-ai-imgrm" id="fvAiRmImg" title="Fotoğrafı kaldır" aria-label="Fotoğrafı kaldır">×</button></div>' +
+        '<div class="fv-ai-controls">' +
+          '<div class="form-group"><label>Ek not / porsiyon ipucu (isteğe bağlı)</label><input class="field" id="fvAiHint" value="' + escHtml(state.hint) + '" placeholder="Örn. 150 g tavuk göğsü, pilav tereyağsız"></div>' +
+          '<div class="fv-ai-btns" style="justify-content:flex-start">' +
+            '<button type="button" class="btn" id="fvAiAnalyzeBtn" ' + (state.loading ? 'disabled' : '') + '>' + (state.loading ? '<span class="fv-ai-spin"></span> Analiz ediliyor…' : 'Kalori & Makro Analiz Et') + '</button>' +
+            '<button type="button" class="btn secondary smallbtn" id="fvAiChangeCam">Tekrar çek</button>' +
+            '<button type="button" class="btn secondary smallbtn" id="fvAiChangeFile">Başka seç</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    var errHtml = state.error ? '<div class="fv-ai-err" style="margin-top:12px"><b>Analiz yapılamadı:</b> ' + escHtml(state.error) + '</div>' : '';
+
+    var resHtml = '';
+    if(state.result && state.result.items){
+      var totP = 0, totC = 0, totF = 0, totK = 0;
+      state.result.items.forEach(function(it){
+        var k = calcKcal(it.pro, it.carb, it.fat) || it.cal;
+        totP += Number(it.pro)||0; totC += Number(it.carb)||0; totF += Number(it.fat)||0; totK += k;
+      });
+      resHtml = '<div class="fv-ai-results">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>Tespit edilen yiyecekler (' + state.result.items.length + ')</b><span class="pill">Güven: ' + escHtml(state.result.confidence) + '</span></div>' +
+        state.result.items.map(function(it, idx){
+          var k = calcKcal(it.pro, it.carb, it.fat) || it.cal;
+          return '<div class="fv-ai-item" data-idx="' + idx + '">' +
+            '<div class="fv-ai-name-col"><span class="fv-ai-item-lbl">Yiyecek · ' + escHtml(it.portion) + '</span><input class="field fv-it-name" value="' + escHtml(it.name) + '"></div>' +
+            '<div><span class="fv-ai-item-lbl">Protein (g)</span><input class="field fv-it-pro" type="number" min="0" step="0.5" value="' + it.pro + '"></div>' +
+            '<div><span class="fv-ai-item-lbl">Karb (g)</span><input class="field fv-it-carb" type="number" min="0" step="0.5" value="' + it.carb + '"></div>' +
+            '<div><span class="fv-ai-item-lbl">Yağ (g)</span><input class="field fv-it-fat" type="number" min="0" step="0.5" value="' + it.fat + '"></div>' +
+            '<div class="fv-ai-kcal-pill">' + k + ' kcal</div>' +
+            '<button type="button" class="icon-btn fv-it-del" title="Satırı sil" aria-label="Satırı sil">×</button>' +
+          '</div>';
+        }).join('') +
+        '<div class="fv-ai-note">' + escHtml(state.result.note) + '</div>' +
+        '<div class="fv-ai-sum">' +
+          '<div class="fv-ai-sum-vals"><div><span class="muted small">Toplam: </span><b id="fvAiTotKcal">' + Math.round(totK) + ' kcal</b></div><span class="muted small" id="fvAiTotMac">P ' + round1(totP) + ' g · K ' + round1(totC) + ' g · Y ' + round1(totF) + ' g</span></div>' +
+          '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+            '<select class="field" id="fvAiMealType">' + mtOpts.map(function(x){ return '<option' + (x===state.mealType?' selected':'') + '>' + x + '</option>'; }).join('') + '</select>' +
+            '<button type="button" class="btn" id="fvAiAddMealBtn">Öğüne ekle</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    var chevSvg = state.collapsed
+      ? '<svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><polyline points="6 9 12 15 18 9"/></svg>'
+      : '<svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><polyline points="18 15 12 9 6 15"/></svg>';
+
+    card.innerHTML = '<div class="fv-ai-head' + (state.collapsed ? ' is-collapsed' : '') + '">' +
+      '<div class="fv-ai-title" id="fvAiToggleTitle" role="button" tabindex="0" aria-expanded="' + (!state.collapsed) + '"><div class="fv-ai-badge"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></div><div><h2>Fotoğraftan Kalori Hesapla (AI)</h2><p>Kameradan çek veya dosyadan seç, yapay zeka kalori ve makroları çıkarsın</p></div></div>' +
+      '<div class="fv-ai-head-actions">' +
+        '<button type="button" class="btn secondary smallbtn" id="fvAiToggleBtn" aria-expanded="' + (!state.collapsed) + '" style="display:inline-flex;align-items:center;gap:5px">' + chevSvg + (state.collapsed ? 'Aç' : 'Kapat') + '</button>' +
+      '</div>' +
+    '</div>' + (state.collapsed ? '' : (bodyHtml + errHtml + resHtml));
+
+    // Event bindings
+    function toggleAiCard(){ state.collapsed = !state.collapsed; renderCard(); }
+    if(getEl('fvAiToggleBtn')) getEl('fvAiToggleBtn').onclick = toggleAiCard;
+    if(getEl('fvAiToggleTitle')){
+      getEl('fvAiToggleTitle').onclick = toggleAiCard;
+      getEl('fvAiToggleTitle').onkeydown = function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleAiCard(); } };
+    }
+    if(getEl('fvAiCamBtn')) getEl('fvAiCamBtn').onclick = function(){ pickCamera(setCardImage); };
+    if(getEl('fvAiFileBtn')) getEl('fvAiFileBtn').onclick = function(){ pickFile(setCardImage); };
+    if(getEl('fvAiChangeCam')) getEl('fvAiChangeCam').onclick = function(){ pickCamera(setCardImage); };
+    if(getEl('fvAiChangeFile')) getEl('fvAiChangeFile').onclick = function(){ pickFile(setCardImage); };
+    if(getEl('fvAiRmImg')) getEl('fvAiRmImg').onclick = function(){ setCardImage(null); };
+    if(getEl('fvAiHint')) getEl('fvAiHint').oninput = function(e){ state.hint = e.target.value; };
+    if(getEl('fvAiAnalyzeBtn')) getEl('fvAiAnalyzeBtn').onclick = analyzePhoto;
+    if(getEl('fvAiMealType')) getEl('fvAiMealType').onchange = function(e){ state.mealType = e.target.value; };
+    if(getEl('fvAiAddMealBtn')) getEl('fvAiAddMealBtn').onclick = addAnalyzedToMeals;
+
+    var drop = getEl('fvAiDrop');
+    if(drop){
+      drop.ondragover = function(e){ e.preventDefault(); drop.classList.add('drag'); };
+      drop.ondragleave = function(){ drop.classList.remove('drag'); };
+      drop.ondrop = function(e){
+        e.preventDefault(); drop.classList.remove('drag');
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if(f) resizeImageFile(f, setCardImage);
+      };
+    }
+
+    card.querySelectorAll('.fv-ai-item').forEach(function(row){
+      var idx = Number(row.dataset.idx);
+      var it = state.result && state.result.items[idx];
+      if(!it) return;
+      function syncRow(){
+        var k = calcKcal(it.pro, it.carb, it.fat);
+        it.cal = k;
+        var pill = row.querySelector('.fv-ai-kcal-pill');
+        if(pill) pill.textContent = k + ' kcal';
+        var tp=0, tc=0, tf=0, tk=0;
+        state.result.items.forEach(function(x){
+          var xk = calcKcal(x.pro, x.carb, x.fat);
+          tp += Number(x.pro)||0; tc += Number(x.carb)||0; tf += Number(x.fat)||0; tk += xk;
+        });
+        if(getEl('fvAiTotKcal')) getEl('fvAiTotKcal').textContent = Math.round(tk) + ' kcal';
+        if(getEl('fvAiTotMac')) getEl('fvAiTotMac').textContent = 'P ' + round1(tp) + ' g · K ' + round1(tc) + ' g · Y ' + round1(tf) + ' g';
+      }
+      row.querySelector('.fv-it-name').oninput = function(e){ it.name = e.target.value; };
+      row.querySelector('.fv-it-pro').oninput = function(e){ it.pro = Number(e.target.value)||0; syncRow(); };
+      row.querySelector('.fv-it-carb').oninput = function(e){ it.carb = Number(e.target.value)||0; syncRow(); };
+      row.querySelector('.fv-it-fat').oninput = function(e){ it.fat = Number(e.target.value)||0; syncRow(); };
+      row.querySelector('.fv-it-del').onclick = function(){
+        state.result.items.splice(idx, 1);
+        if(!state.result.items.length) state.result = null;
+        renderCard();
+      };
+    });
+  }
+
+  function injectIntoNutrition(){
+    var page = getEl('page-nutrition');
+    if(!page) return;
+    if(!getEl('fvAiCalorieCard')){
+      var card = document.createElement('div');
+      card.id = 'fvAiCalorieCard';
+      card.className = 'card fv-ai-card';
+      var intro = page.querySelector('.page-intro');
+      if(intro) intro.insertAdjacentElement('afterend', card);
+      else page.prepend(card);
+    }
+    renderCard();
+  }
+
+  // renderMeals her çalıştığında kartı yeniden enjekte et
+  if(typeof window.renderMeals === 'function'){
+    var origRenderMeals = window.renderMeals;
+    window.renderMeals = function(){
+      origRenderMeals.apply(this, arguments);
+      injectIntoNutrition();
+    };
+  }
+
+  bindGlobalInputs();
+  injectIntoNutrition();
+  window.fvPhotoCal = { pickCamera: pickCamera, pickFile: pickFile };
+})();
+</script>
+
+<!-- FitVibe Şifre Değiştirme Onay Modalı -->
+<div class="fv-cam-backdrop" id="fvPwBackdrop" aria-hidden="true">
+  <div class="fv-cam-modal" style="max-width:440px" role="dialog" aria-modal="true" aria-labelledby="fvPwTitle">
+    <div class="fv-cam-head">
+      <b id="fvPwTitle">Şifre Değiştir (E-posta Onayı)</b>
+      <button type="button" class="icon-btn" id="fvPwCloseBtn" aria-label="Kapat">×</button>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p class="muted small" style="margin:0;line-height:1.5">Şifreni güvenli bir şekilde değiştirmek için kayıtlı e-posta (Gmail) adresine onay bağlantısı gönderilecek. Bağlantıya tıkladığında yeni şifreni belirleyebileceksin.</p>
+      <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-size:13px">
+        <span class="muted small" style="display:block;margin-bottom:2px">Onay gönderilecek e-posta:</span>
+        <b id="fvPwEmailDisplay" style="word-break:break-all">—</b>
+      </div>
+      <div id="fvPwStatus" style="display:none;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.45"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn secondary" id="fvPwCancelBtn">Kapat</button>
+        <button type="button" class="btn" id="fvPwSendBtn">Onay E-postası Gönder</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FitVibe Yeni Şifre Belirleme Modalı (E-posta onayından dönünce açılır) -->
+<div class="fv-cam-backdrop" id="fvNewPwBackdrop" aria-hidden="true">
+  <div class="fv-cam-modal" style="max-width:420px" role="dialog" aria-modal="true" aria-labelledby="fvNewPwTitle">
+    <div class="fv-cam-head">
+      <b id="fvNewPwTitle">Yeni Şifre Belirle</b>
+      <button type="button" class="icon-btn" id="fvNewPwCloseBtn" aria-label="Kapat">×</button>
+    </div>
+    <form id="fvNewPwForm" style="display:grid;gap:12px">
+      <p class="muted small" style="margin:0;line-height:1.5">E-posta onayın doğrulandı. Hesabın için en az 6 karakterli yeni şifreni gir.</p>
+      <div class="form-group">
+        <label for="fvNewPwInput">Yeni şifre</label>
+        <input class="field" id="fvNewPwInput" type="password" minlength="6" required placeholder="En az 6 karakter" autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label for="fvNewPwConfirm">Yeni şifre (tekrar)</label>
+        <input class="field" id="fvNewPwConfirm" type="password" minlength="6" required placeholder="Şifreni tekrar gir" autocomplete="new-password">
+      </div>
+      <div id="fvNewPwStatus" style="display:none;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.45"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="btn secondary" id="fvNewPwCancelBtn">İptal</button>
+        <button type="submit" class="btn" id="fvNewPwSaveBtn">Şifreyi Güncelle</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  function el(id){ return document.getElementById(id); }
+  function setBox(box, text, ok){
+    if(!box) return;
+    if(!text){ box.style.display='none'; box.textContent=''; return; }
+    box.style.display = 'block';
+    box.style.border = ok ? '1px solid rgba(34,197,94,.45)' : '1px solid rgba(239,68,68,.45)';
+    box.style.background = ok ? 'rgba(34,197,94,.12)' : 'rgba(239,68,68,.12)';
+    box.style.color = ok ? '#86efac' : '#fca5a5';
+    box.textContent = text;
+  }
+
+  function closePwModal(){
+    var bd = el('fvPwBackdrop');
+    if(bd){ bd.classList.remove('open'); bd.setAttribute('aria-hidden','true'); }
+  }
+  async function openPwModal(){
+    var dd = el('ftUserDropdown'), av = el('ftAvatarBtn');
+    if(dd) dd.hidden = true;
+    if(av) av.setAttribute('aria-expanded','false');
+
+    var email = (el('ftUserEmail') && el('ftUserEmail').textContent || '').trim();
+    if(!email && window.ftSupabase){
+      try{
+        var r = await window.ftSupabase.auth.getSession();
+        email = r && r.data && r.data.session && r.data.session.user ? r.data.session.user.email : '';
+      }catch(e){}
+    }
+    if(el('fvPwEmailDisplay')) el('fvPwEmailDisplay').textContent = email || 'E-posta bulunamadı';
+    setBox(el('fvPwStatus'), '', true);
+    var sendBtn = el('fvPwSendBtn');
+    if(sendBtn){ sendBtn.disabled = !email; sendBtn.textContent = 'Onay E-postası Gönder'; }
+    var bd = el('fvPwBackdrop');
+    if(bd){ bd.classList.add('open'); bd.setAttribute('aria-hidden','false'); }
+  }
+
+  function closeNewPwModal(){
+    var bd = el('fvNewPwBackdrop');
+    if(bd){ bd.classList.remove('open'); bd.setAttribute('aria-hidden','true'); }
+  }
+  function openNewPwModal(){
+    setBox(el('fvNewPwStatus'), '', true);
+    if(el('fvNewPwInput')) el('fvNewPwInput').value = '';
+    if(el('fvNewPwConfirm')) el('fvNewPwConfirm').value = '';
+    var bd = el('fvNewPwBackdrop');
+    if(bd){ bd.classList.add('open'); bd.setAttribute('aria-hidden','false'); }
+    setTimeout(function(){ if(el('fvNewPwInput')) el('fvNewPwInput').focus(); }, 60);
+  }
+
+  function initPwFeature(){
+    var btn = el('ftChangePwBtn');
+    if(btn) btn.addEventListener('click', openPwModal);
+
+    if(el('fvPwCloseBtn')) el('fvPwCloseBtn').onclick = closePwModal;
+    if(el('fvPwCancelBtn')) el('fvPwCancelBtn').onclick = closePwModal;
+    if(el('fvPwBackdrop')) el('fvPwBackdrop').addEventListener('click', function(e){ if(e.target === el('fvPwBackdrop')) closePwModal(); });
+
+    if(el('fvNewPwCloseBtn')) el('fvNewPwCloseBtn').onclick = closeNewPwModal;
+    if(el('fvNewPwCancelBtn')) el('fvNewPwCancelBtn').onclick = closeNewPwModal;
+    if(el('fvNewPwBackdrop')) el('fvNewPwBackdrop').addEventListener('click', function(e){ if(e.target === el('fvNewPwBackdrop')) closeNewPwModal(); });
+
+    if(el('fvPwSendBtn')){
+      el('fvPwSendBtn').addEventListener('click', async function(){
+        var sendBtn = el('fvPwSendBtn');
+        var statusBox = el('fvPwStatus');
+        var email = (el('fvPwEmailDisplay') && el('fvPwEmailDisplay').textContent || '').trim();
+        if(!email || email === '—' || !window.ftSupabase){
+          setBox(statusBox, 'Oturum veya e-posta bilgisi alınamadı. Lütfen yeniden giriş yap.', false);
+          return;
+        }
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Gönderiliyor…';
+        setBox(statusBox, '', true);
+        try{
+          var opts = /^https?:/.test(window.location.origin) ? { redirectTo: window.location.href.split('#')[0] } : undefined;
+          var res = await window.ftSupabase.auth.resetPasswordForEmail(email, opts);
+          if(res && res.error) throw res.error;
+          setBox(statusBox, 'Onay bağlantısı ' + email + ' adresine gönderildi! Gmail gelen kutunu (gerekirse Spam/Tanıtımlar klasörünü) kontrol edip bağlantıya tıkla.', true);
+          if(typeof toast === 'function') toast('Şifre sıfırlama onayı e-postana gönderildi.');
+          sendBtn.textContent = 'Tekrar Gönder';
+        }catch(err){
+          var m = (err && err.message) ? err.message : 'E-posta gönderilemedi.';
+          if(/security purposes|after \d+ seconds/i.test(m)) m = 'Güvenlik nedeniyle yeni istek için lütfen biraz bekleyip tekrar dene.';
+          setBox(statusBox, m, false);
+          sendBtn.textContent = 'Onay E-postası Gönder';
+        }finally{
+          sendBtn.disabled = false;
+        }
+      });
+    }
+
+    if(el('fvNewPwForm')){
+      el('fvNewPwForm').addEventListener('submit', async function(e){
+        e.preventDefault();
+        var p1 = el('fvNewPwInput') ? el('fvNewPwInput').value : '';
+        var p2 = el('fvNewPwConfirm') ? el('fvNewPwConfirm').value : '';
+        var statusBox = el('fvNewPwStatus');
+        var saveBtn = el('fvNewPwSaveBtn');
+        if(p1.length < 6){
+          setBox(statusBox, 'Yeni şifre en az 6 karakter olmalıdır.', false);
+          return;
+        }
+        if(p1 !== p2){
+          setBox(statusBox, 'Girilen şifreler birbiriyle eşleşmiyor.', false);
+          return;
+        }
+        if(!window.ftSupabase){
+          setBox(statusBox, 'Supabase bağlantısı bulunamadı.', false);
+          return;
+        }
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Güncelleniyor…';
+        setBox(statusBox, '', true);
+        try{
+          var res = await window.ftSupabase.auth.updateUser({ password: p1 });
+          if(res && res.error) throw res.error;
+          setBox(statusBox, 'Şifren başarıyla güncellendi!', true);
+          if(typeof toast === 'function') toast('Şifren başarıyla güncellendi.');
+          setTimeout(closeNewPwModal, 1200);
+        }catch(err){
+          setBox(statusBox, (err && err.message) ? err.message : 'Şifre güncellenemedi.', false);
+        }finally{
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Şifreyi Güncelle';
+        }
+      });
+    }
+
+    if(window.ftSupabase && window.ftSupabase.auth && window.ftSupabase.auth.onAuthStateChange){
+      window.ftSupabase.auth.onAuthStateChange(function(event){
+        if(event === 'PASSWORD_RECOVERY'){
+          openNewPwModal();
+        }
+      });
+    }
+    if(/type=recovery/i.test(window.location.hash || window.location.search || '')){
+      setTimeout(openNewPwModal, 350);
+    }
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', initPwFeature);
+  }else{
+    initPwFeature();
+  }
+})();
+</script>
+
+
+<!-- ===== FITVIBE SESLİ ASİSTAN (PROGRAM, SET, ÖĞÜN) ===== -->
+<style>
+.fv-vfab{position:fixed;right:24px;bottom:92px;z-index:55;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--orange2);box-shadow:0 10px 28px #0006;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.fv-vfab:hover{border-color:var(--orange);transform:translateY(-2px)}
+.fv-vfab.listening{background:var(--orange);color:#fff;border-color:var(--orange);animation:fvPulse 1.3s infinite}
+@keyframes fvPulse{0%{box-shadow:0 0 0 0 rgba(240,120,50,.55)}70%{box-shadow:0 0 0 14px rgba(240,120,50,0)}100%{box-shadow:0 0 0 0 rgba(240,120,50,0)}}
+.fv-vpanel{position:fixed;right:24px;bottom:156px;width:min(390px,calc(100vw - 32px));max-height:min(76vh,560px);background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px #0009;z-index:58;display:none;flex-direction:column;overflow:hidden}
+.fv-vpanel.open{display:flex}
+.fv-vhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.fv-vhead-title{display:flex;align-items:center;gap:9px}
+.fv-vhead-ico{width:32px;height:32px;border-radius:10px;background:var(--orange);color:#fff;display:grid;place-items:center;flex:none}
+.fv-vbody{padding:14px;overflow:auto;display:grid;gap:12px}
+.fv-vmic-btn{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:.2s}
+.fv-vmic-btn:hover{border-color:var(--orange)}
+.fv-vmic-btn.listening{background:var(--orange);border-color:var(--orange);color:#fff}
+.fv-vform{display:flex;gap:8px}
+.fv-vform input{flex:1;min-width:0}
+.fv-vchips{display:flex;flex-wrap:wrap;gap:6px}
+.fv-vchip{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:20px;padding:5px 10px;font-size:11.5px;cursor:pointer;text-align:left;transition:.15s}
+.fv-vchip:hover{border-color:var(--orange);color:var(--text)}
+.fv-vlog{border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;border:1px solid var(--line);background:var(--bg)}
+.fv-vlog.ok{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.1)}
+.fv-vlog.err{border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.1);color:#fca5a5}
+@media(max-width:900px){.fv-vfab{right:14px;bottom:146px}.fv-vpanel{right:14px;bottom:208px}}
+</style>
+
+<button type="button" class="fv-vfab" id="fvVoiceFab" title="Sesli Asistan (Program, Set, Öğün)" aria-label="Sesli Asistanı Aç">
+  <svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+</button>
+
+<div class="fv-vpanel" id="fvVoicePanel" aria-hidden="true">
+  <div class="fv-vhead">
+    <div class="fv-vhead-title">
+      <div class="fv-vhead-ico"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></div>
+      <div><b style="font-size:14px;display:block">Sesli Asistan</b><span class="muted small">Program, set veya öğün söyle</span></div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button type="button" class="btn secondary smallbtn" id="fvVoiceTtsBtn" title="Sesli yanıtı aç/kapat">Ses: Açık</button>
+      <button type="button" class="icon-btn" id="fvVoiceCloseBtn" aria-label="Kapat">×</button>
+    </div>
+  </div>
+  <div class="fv-vbody">
+    <button type="button" class="fv-vmic-btn" id="fvVoiceMicBtn">
+      <svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+      <span id="fvVoiceMicLbl">Konuşmak için dokun</span>
+    </button>
+    <form class="fv-vform" id="fvVoiceForm">
+      <input class="field" id="fvVoiceInput" placeholder="Veya komutu yaz (örn. 3 yumurta yedim)" autocomplete="off">
+      <button type="submit" class="btn smallbtn" id="fvVoiceRunBtn">Uygula</button>
+    </form>
+    <div class="fv-vchips">
+      <button type="button" class="fv-vchip" data-cmd="Bench Press 3 set 10 tekrar 80 kg yaptım">Bench Press 3x10 80 kg</button>
+      <button type="button" class="fv-vchip" data-cmd="Kahvaltıya 3 yumurta ve 50g yulaf ekle">Kahvaltı: 3 yumurta + yulaf</button>
+      <button type="button" class="fv-vchip" data-cmd="Yeni program: Üst Vücut — Bench Press, Lat Pulldown, Shoulder Press">Yeni program ekle</button>
+    </div>
+    <div id="fvVoiceLog" class="fv-vlog" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var GROQ_EDGE_URL = 'https://hzmotnxoegsqumrnkgtx.supabase.co/functions/v1/groq-chat';
+  var TEXT_MODEL = 'openai/gpt-oss-120b';
+  var ttsEnabled = true;
+  var listening = false;
+  var busy = false;
+  var recog = null;
+
+  function el(id){ return document.getElementById(id); }
+  function speak(txt){
+    if(!ttsEnabled || !window.speechSynthesis || !txt) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'tr-TR';
+      u.rate = 1.05;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function showLog(msg, kind){
+    var box = el('fvVoiceLog');
+    if(!box) return;
+    box.className = 'fv-vlog ' + (kind || '');
+    box.style.display = 'block';
+    box.textContent = msg;
+  }
+  function setListening(on){
+    listening = on;
+    var fab = el('fvVoiceFab'), btn = el('fvVoiceMicBtn'), lbl = el('fvVoiceMicLbl');
+    if(fab) fab.classList.toggle('listening', on);
+    if(btn) btn.classList.toggle('listening', on);
+    if(lbl) lbl.textContent = on ? 'Dinleniyor… (durmak için dokun)' : 'Konuşmak için dokun';
+  }
+
+  var FOOD_DB = [
+    { re:/yumurta/i, name:'Yumurta', pro:6, carb:0.5, fat:5 },
+    { re:/tavuk/i, name:'Tavuk göğsü (100 g)', pro:31, carb:0, fat:3.6 },
+    { re:/pilav|pirinç/i, name:'Pilav (1 porsiyon)', pro:4, carb:45, fat:0.5 },
+    { re:/yulaf/i, name:'Yulaf (50 g)', pro:7, carb:33, fat:4 },
+    { re:/muz/i, name:'Muz', pro:1, carb:27, fat:0.4 },
+    { re:/yoğurt|yogurt/i, name:'Yoğurt (1 kase)', pro:10, carb:9, fat:4 },
+    { re:/süt|sut/i, name:'Süt (1 bardak)', pro:7, carb:10, fat:6 },
+    { re:/peynir/i, name:'Peynir dilimi', pro:5, carb:0.5, fat:6 },
+    { re:/ekmek/i, name:'Ekmek dilimi', pro:3, carb:15, fat:1 },
+    { re:/protein|shake|whey/i, name:'Protein shake', pro:24, carb:4, fat:2 },
+    { re:/makarna/i, name:'Makarna (1 porsiyon)', pro:7, carb:43, fat:1.5 },
+    { re:/ton bal/i, name:'Ton balığı (100 g)', pro:25, carb:0, fat:1 },
+    { re:/somon/i, name:'Somon (150 g)', pro:30, carb:0, fat:18 },
+    { re:/badem|ceviz|fındık/i, name:'Kuruyemiş (30 g)', pro:6, carb:5, fat:15 }
+  ];
+
+  function localParse(text){
+    var t = String(text || '').trim();
+    var actions = [];
+
+    // 1. Yeni program: <ad> — <hareket1, hareket2...>
+    var np = t.match(/yeni\s+program\s*[:\-]?\s*([^—:\-]+)(?:[—:\-]\s*(.+))?/i);
+    if(np){
+      var pname = np[1].trim();
+      var exs = np[2] ? np[2].split(/,|ve\s+|\s*\/\s*/i).map(function(x){ return x.trim(); }).filter(Boolean) : ['Bench Press','Lat Pulldown','Squat'];
+      actions.push({ type:'create_program', name:pname, focus:'Kişisel program', exercises:exs });
+      return actions;
+    }
+
+    // 2. Program seç
+    var sp = t.match(/(.+?)\s+program[ıiuü]?n?[ıiuü]?\s+(seç|başlat|aç|ekle)/i);
+    if(sp){
+      actions.push({ type:'select_program', name:sp[1].trim() });
+      return actions;
+    }
+
+    // 3. Set ekleme: "<hareket> <N> set <M> tekrar <K> kg" veya "<N> set <M> tekrar <K> kg <hareket>"
+    if(/set|tekrar|kg|kilo/i.test(t)){
+      var setsM = t.match(/(\d+)\s*set/i);
+      var repsM = t.match(/(\d+)\s*tekrar/i);
+      var kgM = t.match(/(\d+(?:[.,]\d+)?)\s*(?:kg|kilo)/i);
+      var exName = t
+        .replace(/(\d+)\s*set/gi,'')
+        .replace(/(\d+)\s*tekrar/gi,'')
+        .replace(/(\d+(?:[.,]\d+)?)\s*(?:kg|kilo)/gi,'')
+        .replace(/(yaptım|ekle|tamamlandı|gir|kaydet|bugün|az önce)/gi,'')
+        .replace(/\s+/g,' ').trim();
+      if(exName && (setsM || repsM || kgM)){
+        actions.push({
+          type:'add_set',
+          exercise: exName,
+          sets: setsM ? Math.min(12, Math.max(1, parseInt(setsM[1],10))) : 1,
+          reps: repsM ? repsM[1] : '10',
+          kg: kgM ? kgM[1].replace(',','.') : ''
+        });
+        return actions;
+      }
+    }
+
+    // 4. Öğün ekleme (yerel sözlük)
+    var mealType = 'Öğle yemeği';
+    if(/kahvaltı/i.test(t)) mealType = 'Kahvaltı';
+    else if(/akşam/i.test(t)) mealType = 'Akşam yemeği';
+    else if(/ara\s*öğün|atıştırma/i.test(t)) mealType = 'Ara öğün';
+
+    var parts = t.split(/\s+ve\s+|,/i);
+    parts.forEach(function(part){
+      FOOD_DB.forEach(function(f){
+        if(f.re.test(part)){
+          var qm = part.match(/(\d+)\s*(?:adet|tane|dilim|kase|bardak|porsiyon)?/i);
+          var qty = qm ? Math.min(20, Math.max(1, parseInt(qm[1],10))) : 1;
+          if(/\d+\s*g/i.test(part)) qty = 1;
+          actions.push({ type:'add_meal', mealType:mealType, name:f.name, pro:f.pro, carb:f.carb, fat:f.fat, qty:qty });
+        }
+      });
+    });
+    return actions;
+  }
+
+  async function aiParse(text){
+    var token = '';
+    try{
+      var sr = window.ftSupabase ? await window.ftSupabase.auth.getSession() : null;
+      token = sr && sr.data && sr.data.session ? sr.data.session.access_token : '';
+    }catch(e){}
+    if(!token) return null;
+
+    var planNames = (typeof plans !== 'undefined' && Array.isArray(plans)) ? plans.map(function(p){ return p.name; }).slice(0,20) : [];
+    var curExs = (typeof sessions !== 'undefined' && typeof currentWorkout !== 'undefined' && Array.isArray(sessions[currentWorkout]))
+      ? sessions[currentWorkout].map(function(e){ return e.name; }) : [];
+
+    var sys = 'Sen FitVibe sesli asistan komut ayrıştırıcısısın. Kullanıcının Türkçe sesli komutunu SADECE geçerli JSON formatında aksiyonlara çevir.\n' +
+      'Mevcut programlar: ' + JSON.stringify(planNames) + '\n' +
+      'Açık antrenmandaki hareketler: ' + JSON.stringify(curExs) + '\n' +
+      'Desteklenen aksiyonlar:\n' +
+      '1) {"type":"add_meal","mealType":"Kahvaltı|Öğle yemeği|Akşam yemeği|Ara öğün","name":"Yemek adı","pro":0,"carb":0,"fat":0,"qty":1} (Makroları tahmini gram olarak doldur!)\n' +
+      '2) {"type":"add_set","exercise":"Hareket adı","sets":1,"reps":"10","kg":"80"}\n' +
+      '3) {"type":"select_program","name":"Mevcut program adı"}\n' +
+      '4) {"type":"create_program","name":"Program adı","focus":"Odak","exercises":["Hareket 1","Hareket 2"]}\n' +
+      'Şema: {"actions":[...],"reply":"Kısa Türkçe onay cümlesi"}';
+
+    var headers = { 'Content-Type':'application/json', 'Authorization':'Bearer ' + token };
+    if(window.ftSupabaseAnonKey) headers['apikey'] = window.ftSupabaseAnonKey;
+    var res = await fetch(GROQ_EDGE_URL, {
+      method:'POST',
+      headers:headers,
+      body:JSON.stringify({
+        model: TEXT_MODEL,
+        temperature: 0.1,
+        max_tokens: 900,
+        reasoning_effort: 'low',
+        messages: [{ role:'system', content:sys }, { role:'user', content:text }]
+      })
+    });
+    if(!res.ok) return null;
+    var data = await res.json().catch(function(){ return {}; });
+    var raw = (data.reply || (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '').replace(/<think>[\s\S]*?<\/think>/gi,'').trim();
+    var fence = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if(fence) raw = fence[1].trim();
+    var s = raw.indexOf('{'), e = raw.lastIndexOf('}');
+    if(s > -1 && e > s) raw = raw.slice(s, e + 1);
+    return JSON.parse(raw);
+  }
+
+  function applyActions(actions){
+    var summaries = [];
+    actions.forEach(function(a){
+      if(!a || !a.type) return;
+      if(a.type === 'add_meal' && typeof addMeal === 'function'){
+        var sel = el('fType');
+        if(sel && a.mealType) sel.value = a.mealType;
+        var p = Number(a.pro)||0, c = Number(a.carb)||0, f = Number(a.fat)||0;
+        if(p + c + f <= 0){ p = 5; c = 15; f = 3; }
+        addMeal({ name: String(a.name || 'Yiyecek'), pro: p, carb: c, fat: f, qty: Math.max(1, Math.round(Number(a.qty)||1)) });
+        summaries.push((a.qty>1 ? a.qty + 'x ' : '') + a.name + ' (' + (a.mealType||'Öğün') + ') eklendi');
+      }
+      else if(a.type === 'add_set' && typeof ensureSession === 'function'){
+        var arr = ensureSession();
+        var exQ = String(a.exercise || 'Hareket').trim();
+        var found = arr.find(function(x){
+          var n1 = x.name.toLocaleLowerCase('tr'), n2 = exQ.toLocaleLowerCase('tr');
+          return n1 === n2 || n1.indexOf(n2) > -1 || n2.indexOf(n1) > -1;
+        });
+        if(!found){
+          found = { name: exQ, sets: [] };
+          arr.push(found);
+        }
+        var sc = Math.min(12, Math.max(1, parseInt(a.sets,10) || 1));
+        var reps = String(a.reps || '10'), kg = String(a.kg || '');
+        var filled = 0;
+        for(var i = 0; i < found.sets.length && filled < sc; i++){
+          if(!found.sets[i].done){
+            found.sets[i].kg = kg || found.sets[i].kg;
+            found.sets[i].reps = reps || found.sets[i].reps;
+            found.sets[i].done = true;
+            filled++;
+          }
+        }
+        while(filled < sc){
+          found.sets.push({ kg: kg, reps: reps, done: true });
+          filled++;
+        }
+        if(typeof store === 'function' && typeof sessions !== 'undefined') store('sessions', sessions);
+        if(typeof renderTracking === 'function') renderTracking();
+        if(typeof refreshDashboard === 'function') refreshDashboard();
+        summaries.push(found.name + ': ' + sc + ' set' + (kg ? ' · ' + kg + ' kg' : '') + ' × ' + reps + ' kaydedildi');
+      }
+      else if(a.type === 'select_program' && typeof plans !== 'undefined'){
+        var pq = String(a.name || '').toLocaleLowerCase('tr');
+        var match = plans.find(function(x){ return x.name.toLocaleLowerCase('tr') === pq || x.name.toLocaleLowerCase('tr').indexOf(pq) > -1; });
+        if(match){
+          ftAssignedProgramName = match.name;
+          if(typeof store === 'function') store('assignedProgramName', match.name);
+          if(typeof renderPlans === 'function') renderPlans();
+          if(typeof renderMyProgram === 'function') renderMyProgram();
+          if(typeof navigate === 'function') navigate('myprogram');
+          summaries.push('"' + match.name + '" programı seçildi');
+        }
+      }
+      else if(a.type === 'create_program' && typeof plans !== 'undefined'){
+        var pname = String(a.name || 'Özel Program').trim();
+        var exs = Array.isArray(a.exercises) && a.exercises.length ? a.exercises : ['Bench Press','Lat Pulldown','Squat'];
+        var newPlan = {
+          name: pname,
+          level: 'Kişisel',
+          duration: '45–60 dk',
+          focus: String(a.focus || 'Sesli asistan ile oluşturuldu'),
+          days: [{ name: 'Gün 1', focus: String(a.focus || 'Genel'), exercises: exs }]
+        };
+        plans.unshift(newPlan);
+        ftAssignedProgramName = pname;
+        if(typeof store === 'function'){ store('plans', plans); store('assignedProgramName', pname); }
+        if(typeof renderPlans === 'function') renderPlans();
+        if(typeof renderMyProgram === 'function') renderMyProgram();
+        if(typeof navigate === 'function') navigate('myprogram');
+        summaries.push('"' + pname + '" programı (' + exs.length + ' hareket) oluşturuldu ve seçildi');
+      }
+    });
+    return summaries;
+  }
+
+  async function processCommand(text){
+    var cmd = String(text || '').trim();
+    if(!cmd || busy) return;
+    busy = true;
+    var runBtn = el('fvVoiceRunBtn');
+    if(runBtn){ runBtn.disabled = true; runBtn.textContent = '…'; }
+    showLog('İşleniyor: "' + cmd + '"', '');
+
+    try{
+      var parsed = null;
+      try{ parsed = await aiParse(cmd); }catch(e){}
+      var actions = (parsed && Array.isArray(parsed.actions) && parsed.actions.length) ? parsed.actions : localParse(cmd);
+      if(!actions.length){
+        var noMsg = 'Komut anlaşılamadı. Örn: "Bench Press 3 set 10 tekrar 80 kg yaptım" veya "3 yumurta yedim" diyebilirsin.';
+        showLog(noMsg, 'err');
+        speak(noMsg);
+        return;
+      }
+      var res = applyActions(actions);
+      if(!res.length){
+        showLog('İşlem uygulanamadı. Program veya hareket adını kontrol et.', 'err');
+        return;
+      }
+      var finalMsg = (parsed && parsed.reply) ? parsed.reply : res.join(' · ');
+      showLog('Tamam: ' + res.join(' · '), 'ok');
+      if(typeof toast === 'function') toast(res[0]);
+      speak(finalMsg);
+      if(el('fvVoiceInput')) el('fvVoiceInput').value = '';
+    }finally{
+      busy = false;
+      if(runBtn){ runBtn.disabled = false; runBtn.textContent = 'Uygula'; }
+    }
+  }
+
+  var silenceTimer = null;
+  async function startSpeech(){
+    if(listening && recog){
+      clearTimeout(silenceTimer);
+      try{ recog.stop(); }catch(e){}
+      return;
+    }
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){
+      showLog('Tarayıcın ses tanımayı desteklemiyor (Chrome, Edge veya Safari kullan). Komutu aşağıdaki kutuya yazabilirsin.', 'err');
+      if(el('fvVoiceInput')) el('fvVoiceInput').focus();
+      return;
+    }
+    if(!window.isSecureContext){
+      showLog('Mikrofon için güvenli bağlantı (HTTPS) gerekiyor.', 'err');
+      return;
+    }
+    try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+    if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+      try{
+        showLog('Mikrofon hazırlanıyor…', '');
+        var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach(function(t){ t.stop(); });
+      }catch(err){
+        setListening(false);
+        showLog('Mikrofon izni verilmedi veya mikrofon bulunamadı. Tarayıcı adres çubuğundan mikrofon izni ver.', 'err');
+        return;
+      }
+    }
+    recog = new SR();
+    recog.lang = 'tr-TR';
+    recog.continuous = true;
+    recog.interimResults = true;
+    recog.maxAlternatives = 1;
+    var finalTxt = '', lastInterim = '', hadError = false;
+    recog.onstart = function(){
+      setListening(true);
+      if(el('fvVoiceInput')) el('fvVoiceInput').value = '';
+      showLog('Dinliyorum… Türkçe konuşabilirsin (bitince durur veya tekrar dokun).', '');
+    };
+    recog.onresult = function(ev){
+      var interim = '';
+      finalTxt = '';
+      for(var i = 0; i < ev.results.length; i++){
+        var tr = ev.results[i][0].transcript;
+        if(ev.results[i].isFinal) finalTxt += tr + ' ';
+        else interim += tr;
+      }
+      lastInterim = interim;
+      var txt = (finalTxt + interim).trim();
+      if(el('fvVoiceInput')) el('fvVoiceInput').value = txt;
+      clearTimeout(silenceTimer);
+      if(txt){
+        silenceTimer = setTimeout(function(){
+          if(listening && recog){ try{ recog.stop(); }catch(e){} }
+        }, 2200);
+      }
+    };
+    recog.onerror = function(ev){
+      hadError = true;
+      clearTimeout(silenceTimer);
+      setListening(false);
+      var msg;
+      if(ev.error === 'not-allowed' || ev.error === 'service-not-allowed'){
+        msg = 'Mikrofon veya ses tanıma izni verilmedi. Tarayıcı ayarlarından izin ver veya komutu yaz.';
+      }else if(ev.error === 'audio-capture'){
+        msg = 'Mikrofon bulunamadı veya başka bir uygulama tarafından kullanılıyor.';
+      }else if(ev.error === 'network'){
+        msg = 'Ses tanıma sunucusuna bağlanılamadı. İnternet bağlantını kontrol et.';
+      }else if(ev.error === 'no-speech'){
+        msg = 'Ses algılanamadı. Mikrofona daha yakın konuşup tekrar dene.';
+      }else{
+        msg = 'Ses algılanamadı (' + ev.error + ').';
+      }
+      showLog(msg, 'err');
+    };
+    recog.onend = function(){
+      clearTimeout(silenceTimer);
+      setListening(false);
+      if(hadError) return;
+      var cmd = ((finalTxt + ' ' + lastInterim).trim() || (el('fvVoiceInput') ? el('fvVoiceInput').value.trim() : ''));
+      if(cmd) processCommand(cmd);
+    };
+    try{
+      recog.start();
+    }catch(e){
+      setListening(false);
+      showLog('Mikrofon başlatılamadı: ' + (e.message || e.name || 'Hata'), 'err');
+    }
+  }
+
+  function togglePanel(force){
+    var p = el('fvVoicePanel');
+    if(!p) return;
+    var open = force !== undefined ? force : !p.classList.contains('open');
+    p.classList.toggle('open', open);
+    p.setAttribute('aria-hidden', String(!open));
+  }
+
+  if(el('fvVoiceFab')) el('fvVoiceFab').onclick = function(){ togglePanel(); };
+  if(el('fvVoiceCloseBtn')) el('fvVoiceCloseBtn').onclick = function(){ togglePanel(false); };
+  if(el('fvVoiceMicBtn')) el('fvVoiceMicBtn').onclick = startSpeech;
+  if(el('fvVoiceTtsBtn')) el('fvVoiceTtsBtn').onclick = function(){
+    ttsEnabled = !ttsEnabled;
+    el('fvVoiceTtsBtn').textContent = 'Ses: ' + (ttsEnabled ? 'Açık' : 'Kapalı');
+  };
+  if(el('fvVoiceForm')) el('fvVoiceForm').onsubmit = function(e){
+    e.preventDefault();
+    if(el('fvVoiceInput')) processCommand(el('fvVoiceInput').value);
+  };
+  document.querySelectorAll('.fv-vchip').forEach(function(b){
+    b.onclick = function(){
+      var cmd = b.dataset.cmd || '';
+      if(el('fvVoiceInput')) el('fvVoiceInput').value = cmd;
+      processCommand(cmd);
+    };
+  });
+})();
+</script>
+
 </body></html>
