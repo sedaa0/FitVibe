@@ -2950,7 +2950,7 @@ renderProfile();renderGuide();renderPlans();renderMyProgram();renderProgress();f
       ftcRec.onerror=function(ev){
         ftcErr=true;clearTimeout(ftcTimer);setMic(false);input.placeholder='Bir şey sor veya yemek fotoğrafı ekle…';
         if(ev.error==='aborted'&&ftcManual)return;
-        var m=ev.error==='not-allowed'||ev.error==='service-not-allowed'?'Mikrofon izni verilmedi.':ev.error==='no-speech'?'Ses algılanamadı, tekrar dene.':'Ses algılanamadı ('+ev.error+').';
+        var m=ev.error==='not-allowed'||ev.error==='service-not-allowed'?'Mikrofon izni verilmedi.':ev.error==='network'?'Ses tanıma servisine bağlanılamadı (https:// üzerinde Chrome/Edge/Safari kullan).':ev.error==='no-speech'?'Ses algılanamadı, tekrar dene.':'Ses algılanamadı ('+ev.error+').';
         if(typeof toast==='function')toast(m);
       };
       ftcRec.onend=function(){
@@ -3857,7 +3857,7 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
   if(!window.supabase?.createClient){showMessage('Supabase kütüphanesi yüklenemedi. İnternet bağlantınızı ve CDN erişimini kontrol edin.','error');return;}
   if(SUPABASE_URL==='BURAYA_SUPABASE_PROJECT_URL'||SUPABASE_ANON_KEY==='BURAYA_SUPABASE_ANON_PUBLIC_KEY'){showMessage('Önce dosyanın sonundaki SUPABASE_URL ve SUPABASE_ANON_KEY alanlarını kendi proje bilgilerinizle doldurun.','error');return;}
 
-  const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.ftSupabase=supabase;window.ftSupabaseAnonKey=SUPABASE_ANON_KEY;window.ftSupabaseAnonKey=SUPABASE_ANON_KEY;
+  const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.ftSupabase=supabase;window.ftSupabaseAnonKey=SUPABASE_ANON_KEY;
   form.addEventListener('submit',async(event)=>{
     event.preventDefault();clearMessage();const email=emailInput.value.trim(),password=passwordInput.value;
     submitButton.disabled=true;submitButton.textContent=mode==='login'?'Giriş yapılıyor…':'Hesap oluşturuluyor…';
@@ -4824,7 +4824,7 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
   <div class="fv-vhead">
     <div class="fv-vhead-title">
       <div class="fv-vhead-ico"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></div>
-      <div><b style="font-size:14px;display:block">Sesli Asistan</b><span class="muted small">Program, set veya öğün söyle</span></div>
+      <div><b style="font-size:14px;display:block">Sesli Asistan</b><span class="muted small">Program, set, kardiyo, su, adım, öğün veya ölçü söyle</span></div>
     </div>
     <div style="display:flex;gap:6px;align-items:center">
       <button type="button" class="btn secondary smallbtn" id="fvVoiceTtsBtn" title="Sesli yanıtı aç/kapat">Ses: Açık</button>
@@ -4841,9 +4841,12 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
       <button type="submit" class="btn smallbtn" id="fvVoiceRunBtn">Uygula</button>
     </form>
     <div class="fv-vchips">
-      <button type="button" class="fv-vchip" data-cmd="Bench Press 3 set 10 tekrar 80 kg yaptım">Bench Press 3x10 80 kg</button>
-      <button type="button" class="fv-vchip" data-cmd="Kahvaltıya 3 yumurta ve 50g yulaf ekle">Kahvaltı: 3 yumurta + yulaf</button>
-      <button type="button" class="fv-vchip" data-cmd="Yeni program: Üst Vücut — Bench Press, Lat Pulldown, Shoulder Press">Yeni program ekle</button>
+      <button type="button" class="fv-vchip" data-cmd="30 dakika tempolu yürüyüş yaptım">Kardiyo: 30 dk yürüyüş</button>
+      <button type="button" class="fv-vchip" data-cmd="500 ml su içtim">Su: +500 ml</button>
+      <button type="button" class="fv-vchip" data-cmd="3000 adım attım">Adım: +3.000</button>
+      <button type="button" class="fv-vchip" data-cmd="Bench Press 3 set 10 tekrar 80 kg yaptım">Set: Bench 3x10</button>
+      <button type="button" class="fv-vchip" data-cmd="Kahvaltıya 3 yumurta ve 50g yulaf ekle">Öğün: 3 yumurta + yulaf</button>
+      <button type="button" class="fv-vchip" data-cmd="Kilom 78 belim 82 cm">Ölçü: Kilo &amp; Bel</button>
     </div>
     <div id="fvVoiceLog" class="fv-vlog" style="display:none"></div>
   </div>
@@ -4902,6 +4905,41 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
     { re:/badem|ceviz|fındık/i, name:'Kuruyemiş (30 g)', pro:6, carb:5, fat:15 }
   ];
 
+  function parseNum(s){
+    return parseFloat(String(s || '').replace(',', '.')) || 0;
+  }
+
+  function matchCardioType(txt){
+    var list = (typeof cdAll === 'function') ? cdAll() : [];
+    var tl = txt.toLocaleLowerCase('tr');
+    var exact = list.find(function(c){ return tl.indexOf(c.name.toLocaleLowerCase('tr')) > -1; });
+    if(exact) return exact;
+    var map = [
+      [/yüzme|havuz/i, 'swim'],
+      [/ip\s*atla/i, 'rope'],
+      [/kürek|rower/i, 'rower'],
+      [/eliptik/i, 'elliptic'],
+      [/hiit|ekipmansız/i, 'hiit'],
+      [/dans|aerobik/i, 'aerobic'],
+      [/merdiven\s*alet/i, 'stairs'],
+      [/merdiven/i, 'stairwalk'],
+      [/açık\s*hava\s*bisiklet|dışarıda\s*bisiklet/i, 'outbike'],
+      [/bisiklet|cycling/i, 'bike'],
+      [/interval/i, 'interval'],
+      [/eğimli\s*yürüyüş|eğim/i, 'incline'],
+      [/tempolu\s*yürüyüş|hızlı\s*yürüyüş/i, 'brisk'],
+      [/yürüyüş|yürüdüm/i, 'walk'],
+      [/koşu|koştum|jog/i, 'jog']
+    ];
+    for(var i = 0; i < map.length; i++){
+      if(map[i][0].test(tl)){
+        var found = list.find(function(c){ return c.id === map[i][1]; });
+        if(found) return found;
+      }
+    }
+    return list.find(function(c){ return c.id === 'brisk'; }) || list[0] || { id:'brisk', name:'Tempolu yürüyüş', met:4.8 };
+  }
+
   function localParse(text){
     var t = String(text || '').trim();
     var actions = [];
@@ -4922,16 +4960,87 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
       return actions;
     }
 
-    // 3. Set ekleme: "<hareket> <N> set <M> tekrar <K> kg" veya "<N> set <M> tekrar <K> kg <hareket>"
-    if(/set|tekrar|kg|kilo/i.test(t)){
+    // 3. Su hedefi veya su ekleme
+    var wg = t.match(/su\s*hedef[iaeiım]*\s*(\d+(?:[.,]\d+)?)\s*(litre|lt|l|ml)\b/i);
+    if(wg){
+      var wgv = parseNum(wg[1]);
+      var wgMl = /ml/i.test(wg[2]) ? Math.round(wgv) : Math.round(wgv * 1000);
+      if(wgMl > 0) actions.push({ type:'set_water_goal', ml: wgMl });
+    }else{
+      var wm = t.match(/(\d+(?:[.,]\d+)?)\s*(litre|lt|l|ml|bardak|şişe)\s*su/i) || t.match(/su\s*(?:içtim|ekle)?\s*(\d+(?:[.,]\d+)?)\s*(litre|lt|l|ml|bardak|şişe)/i);
+      if(wm){
+        var wv = parseNum(wm[1]), wu = wm[2].toLowerCase();
+        var wml = /ml/.test(wu) ? Math.round(wv) : /bardak/.test(wu) ? Math.round(wv * 200) : /şişe/.test(wu) ? Math.round(wv * 500) : Math.round(wv * 1000);
+        if(wml > 0) actions.push({ type:'add_water', ml: wml });
+      }
+    }
+
+    // 4. Adım hedefi, toplam adım veya adım ekleme
+    var sg = t.match(/adım\s*hedef[iaeiım]*\s*(\d+(?:[.,]\d+)?)\s*(bin)?/i);
+    if(sg){
+      var sgv = parseNum(sg[1]) * (sg[2] ? 1000 : 1);
+      if(sgv >= 500) actions.push({ type:'set_step_goal', steps: Math.round(sgv) });
+    }else{
+      var sm = t.match(/(?:(toplam|bugün(?:kü)?)\s+)?(\d+(?:[.,]\d+)?)\s*(bin)?\s*adım(?:\s*(yaptım|attım|ekle|kaydet|yürüdüm))?/i);
+      if(sm){
+        var sv = Math.round(parseNum(sm[2]) * (sm[3] ? 1000 : 1));
+        if(sv > 0){
+          actions.push({ type: sm[1] ? 'set_steps' : 'add_steps', steps: sv });
+        }
+      }
+    }
+
+    // 5. Kardiyo
+    if(/(kardiyo|yürüyüş|yürüdüm|koşu|koştum|bisiklet|eliptik|yüzme|kürek|ip\s*atla|merdiven|hiit|dans|aerobik|interval)/i.test(t)){
+      var durM = t.match(/(\d+(?:[.,]\d+)?)\s*(dk|dakika|saat)/i);
+      var mins = durM ? Math.round(parseNum(durM[1]) * (/saat/i.test(durM[2]) ? 60 : 1)) : 20;
+      var calM = t.match(/(\d+)\s*(?:kcal|kalori)/i);
+      var cType = matchCardioType(t);
+      actions.push({
+        type:'add_cardio',
+        cardioType: cType.name,
+        mins: Math.max(1, mins),
+        kcal: calM ? parseInt(calM[1], 10) : 0
+      });
+    }
+
+    // 6. Vücut ölçüleri (Gelişimim) & Profil (Boy/Yaş)
+    var bwM = t.match(/(?:kilom|vücut\s*ağırlığım|tartı)\s*(?:=|:)?\s*(\d+(?:[.,]\d+)?)/i) || t.match(/(\d+(?:[.,]\d+)?)\s*kg\s*(?:oldum|geldim|kiloyum)/i);
+    var waM = t.match(/bel(?:im)?\s*(?:çevresi)?\s*(?:=|:)?\s*(\d+(?:[.,]\d+)?)/i);
+    var chM = t.match(/göğüs\s*(?:=|:)?\s*(\d+(?:[.,]\d+)?)/i);
+    var arM = t.match(/kol(?:um)?\s*(?:=|:)?\s*(\d+(?:[.,]\d+)?)/i);
+    var hiM = t.match(/kalça(?:m)?\s*(?:=|:)?\s*(\d+(?:[.,]\d+)?)/i);
+    if(bwM || waM || chM || arM || hiM){
+      actions.push({
+        type:'add_body',
+        w: bwM ? parseNum(bwM[1]) : 0,
+        wa: waM ? parseNum(waM[1]) : 0,
+        chest: chM ? parseNum(chM[1]) : 0,
+        arm: arM ? parseNum(arM[1]) : 0,
+        hip: hiM ? parseNum(hiM[1]) : 0
+      });
+    }
+    var hM = t.match(/boy(?:um)?\s*(?:=|:)?\s*(\d+(?:[.,]\d+)?)/i);
+    var aM = t.match(/yaş(?:ım)?\s*(?:=|:)?\s*(\d+)/i);
+    if(hM || aM){
+      actions.push({
+        type:'update_profile',
+        height: hM ? Math.round(parseNum(hM[1])) : 0,
+        age: aM ? parseInt(aM[1], 10) : 0,
+        weight: bwM ? parseNum(bwM[1]) : 0
+      });
+    }
+
+    // 7. Set ekleme: "<hareket> <N> set <M> tekrar <K> kg"
+    if(!bwM && /(\d+\s*set|\d+\s*tekrar|\d+(?:[.,]\d+)?\s*kg\b)/i.test(t)){
       var setsM = t.match(/(\d+)\s*set/i);
       var repsM = t.match(/(\d+)\s*tekrar/i);
-      var kgM = t.match(/(\d+(?:[.,]\d+)?)\s*(?:kg|kilo)/i);
+      var kgM = t.match(/(\d+(?:[.,]\d+)?)\s*(?:kg|kilo)\b/i);
       var exName = t
         .replace(/(\d+)\s*set/gi,'')
         .replace(/(\d+)\s*tekrar/gi,'')
-        .replace(/(\d+(?:[.,]\d+)?)\s*(?:kg|kilo)/gi,'')
-        .replace(/(yaptım|ekle|tamamlandı|gir|kaydet|bugün|az önce)/gi,'')
+        .replace(/(\d+(?:[.,]\d+)?)\s*(?:kg|kilo)\b/gi,'')
+        .replace(/\b(yaptım|ekle|tamamlandı|gir|kaydet|bugün|az önce)\b/gi,'')
         .replace(/\s+/g,' ').trim();
       if(exName && (setsM || repsM || kgM)){
         actions.push({
@@ -4941,11 +5050,10 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
           reps: repsM ? repsM[1] : '10',
           kg: kgM ? kgM[1].replace(',','.') : ''
         });
-        return actions;
       }
     }
 
-    // 4. Öğün ekleme (yerel sözlük)
+    // 8. Öğün ekleme (yerel sözlük)
     var mealType = 'Öğle yemeği';
     if(/kahvaltı/i.test(t)) mealType = 'Kahvaltı';
     else if(/akşam/i.test(t)) mealType = 'Akşam yemeği';
@@ -4957,11 +5065,33 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
         if(f.re.test(part)){
           var qm = part.match(/(\d+)\s*(?:adet|tane|dilim|kase|bardak|porsiyon)?/i);
           var qty = qm ? Math.min(20, Math.max(1, parseInt(qm[1],10))) : 1;
-          if(/\d+\s*g/i.test(part)) qty = 1;
+          if(/\d+\s*g\b/i.test(part)) qty = 1;
           actions.push({ type:'add_meal', mealType:mealType, name:f.name, pro:f.pro, carb:f.carb, fat:f.fat, qty:qty });
         }
       });
     });
+
+    // 9. Menüye git
+    if(!actions.length){
+      var navMap = [
+        [/ana\s*sayfa/i, 'dashboard'],
+        [/program\s*seç/i, 'workouts'],
+        [/programım|antrenman/i, 'myprogram'],
+        [/hareket\s*kütüphane/i, 'exercises'],
+        [/kardiyo/i, 'cardio'],
+        [/gelişim|ölçü/i, 'progress'],
+        [/beslenme|kalori|öğün/i, 'nutrition'],
+        [/su\s*takib|adım/i, 'water'],
+        [/profil|hedef/i, 'profile'],
+        [/rehber/i, 'guide']
+      ];
+      for(var ni = 0; ni < navMap.length; ni++){
+        if(navMap[ni][0].test(t) && /(aç|git|geç|göster)/i.test(t)){
+          actions.push({ type:'navigate', page: navMap[ni][1] });
+          break;
+        }
+      }
+    }
     return actions;
   }
 
@@ -4976,15 +5106,24 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
     var planNames = (typeof plans !== 'undefined' && Array.isArray(plans)) ? plans.map(function(p){ return p.name; }).slice(0,20) : [];
     var curExs = (typeof sessions !== 'undefined' && typeof currentWorkout !== 'undefined' && Array.isArray(sessions[currentWorkout]))
       ? sessions[currentWorkout].map(function(e){ return e.name; }) : [];
+    var cardioNames = (typeof cdAll === 'function') ? cdAll().map(function(c){ return c.name; }) : [];
 
-    var sys = 'Sen FitVibe sesli asistan komut ayrıştırıcısısın. Kullanıcının Türkçe sesli komutunu SADECE geçerli JSON formatında aksiyonlara çevir.\n' +
+    var sys = 'Sen FitVibe sesli asistan komut ayrıştırıcısısın. Kullanıcının Türkçe sesli komutunu SADECE geçerli JSON formatında aksiyonlara çevir (bir cümlede birden fazla aksiyon olabilir).\n' +
       'Mevcut programlar: ' + JSON.stringify(planNames) + '\n' +
       'Açık antrenmandaki hareketler: ' + JSON.stringify(curExs) + '\n' +
+      'Kardiyo türleri: ' + JSON.stringify(cardioNames) + '\n' +
       'Desteklenen aksiyonlar:\n' +
-      '1) {"type":"add_meal","mealType":"Kahvaltı|Öğle yemeği|Akşam yemeği|Ara öğün","name":"Yemek adı","pro":0,"carb":0,"fat":0,"qty":1} (Makroları tahmini gram olarak doldur!)\n' +
-      '2) {"type":"add_set","exercise":"Hareket adı","sets":1,"reps":"10","kg":"80"}\n' +
-      '3) {"type":"select_program","name":"Mevcut program adı"}\n' +
-      '4) {"type":"create_program","name":"Program adı","focus":"Odak","exercises":["Hareket 1","Hareket 2"]}\n' +
+      '1) {"type":"add_cardio","cardioType":"Kardiyo türü","mins":30,"kcal":0} (kcal bilinmiyorsa 0 bırak, sistem hesaplar)\n' +
+      '2) {"type":"add_water","ml":500} (1 bardak=200ml, 1 litre=1000ml)\n' +
+      '3) {"type":"set_water_goal","ml":2500}\n' +
+      '4) {"type":"add_steps","steps":3000} veya {"type":"set_steps","steps":8500} veya {"type":"set_step_goal","steps":10000}\n' +
+      '5) {"type":"add_body","w":0,"wa":0,"chest":0,"arm":0,"hip":0} (Kilo kg, diğerleri cm; söylenmeyenleri 0 bırak)\n' +
+      '6) {"type":"update_profile","weight":0,"height":0,"age":0}\n' +
+      '7) {"type":"add_meal","mealType":"Kahvaltı|Öğle yemeği|Akşam yemeği|Ara öğün","name":"Yemek adı","pro":0,"carb":0,"fat":0,"qty":1}\n' +
+      '8) {"type":"add_set","exercise":"Hareket adı","sets":1,"reps":"10","kg":"80"}\n' +
+      '9) {"type":"select_program","name":"Mevcut program adı"}\n' +
+      '10) {"type":"create_program","name":"Program adı","focus":"Odak","exercises":["Hareket 1","Hareket 2"]}\n' +
+      '11) {"type":"navigate","page":"dashboard|workouts|myprogram|exercises|cardio|progress|nutrition|water|profile|guide"}\n' +
       'Şema: {"actions":[...],"reply":"Kısa Türkçe onay cümlesi"}';
 
     var headers = { 'Content-Type':'application/json', 'Authorization':'Bearer ' + token };
@@ -5014,7 +5153,97 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
     var summaries = [];
     actions.forEach(function(a){
       if(!a || !a.type) return;
-      if(a.type === 'add_meal' && typeof addMeal === 'function'){
+      if(a.type === 'add_cardio' && typeof cardio !== 'undefined'){
+        var mins = Math.max(1, Math.round(Number(a.mins) || 20));
+        var ct = matchCardioType(a.cardioType || 'Tempolu yürüyüş');
+        var kcal = Math.round(Number(a.kcal) || 0);
+        if(kcal <= 0 && typeof cdKcal === 'function') kcal = cdKcal(ct.met || 4.8, mins);
+        if(kcal <= 0) kcal = Math.round(mins * 6);
+        var dkStr = typeof ftDateKey === 'function' ? ftDateKey() : new Date().toISOString().slice(0,10);
+        cardio.unshift({ type: ct.name, mins: mins, kcal: kcal, date: new Date().toLocaleDateString('tr-TR'), ts: Date.now(), key: dkStr });
+        if(typeof store === 'function') store('cardio', cardio);
+        if(typeof cdRefreshAll === 'function') cdRefreshAll();
+        summaries.push(ct.name + ' · ' + mins + ' dk (' + kcal + ' kcal) kaydedildi');
+      }
+      else if(a.type === 'add_water' && typeof addWater === 'function'){
+        var ml = Math.round(Number(a.ml) || 0);
+        if(ml > 0){
+          addWater(ml);
+          summaries.push(ml + ' ml su eklendi');
+        }
+      }
+      else if(a.type === 'set_water_goal'){
+        var gml = Math.round(Number(a.ml) || 0);
+        if(gml >= 250 && gml <= 10000){
+          waterGoalMl = gml;
+          if(typeof store === 'function') store('waterGoalMl', gml);
+          if(typeof renderWater === 'function') renderWater();
+          if(typeof refreshDashboard === 'function') refreshDashboard();
+          summaries.push('Su hedefi ' + (gml / 1000).toFixed(1).replace('.',',') + ' L oldu');
+        }
+      }
+      else if(a.type === 'add_steps' && typeof addSteps === 'function'){
+        var st = Math.round(Number(a.steps) || 0);
+        if(st > 0){
+          addSteps(st);
+          summaries.push(st.toLocaleString('tr-TR') + ' adım eklendi');
+        }
+      }
+      else if(a.type === 'set_steps' && typeof saveTodaySteps === 'function'){
+        var tst = Math.max(0, Math.round(Number(a.steps) || 0));
+        saveTodaySteps(tst);
+        if(typeof renderWater === 'function') renderWater();
+        summaries.push('Bugünkü adım ' + tst.toLocaleString('tr-TR') + ' olarak kaydedildi');
+      }
+      else if(a.type === 'set_step_goal'){
+        var sg = Math.round(Number(a.steps) || 0);
+        if(sg >= 1000 && sg <= 60000){
+          stepGoal = sg;
+          if(typeof store === 'function') store('stepGoal', sg);
+          if(typeof renderWater === 'function') renderWater();
+          if(typeof refreshDashboard === 'function') refreshDashboard();
+          summaries.push('Adım hedefi ' + sg.toLocaleString('tr-TR') + ' oldu');
+        }
+      }
+      else if(a.type === 'add_body' && typeof body !== 'undefined'){
+        var entry = {
+          w: Number(a.w) || 0,
+          wa: Number(a.wa) || 0,
+          chest: Number(a.chest) || 0,
+          arm: Number(a.arm) || 0,
+          hip: Number(a.hip) || 0,
+          date: new Date().toLocaleDateString('tr-TR'),
+          ts: Date.now()
+        };
+        if(entry.w || entry.wa || entry.chest || entry.arm || entry.hip){
+          body.unshift(entry);
+          if(typeof store === 'function') store('body', body);
+          if(typeof renderProgress === 'function') renderProgress();
+          if(typeof refreshDashboard === 'function') refreshDashboard();
+          var pts = [];
+          if(entry.w) pts.push(entry.w + ' kg');
+          if(entry.wa) pts.push('bel ' + entry.wa + ' cm');
+          if(entry.chest) pts.push('göğüs ' + entry.chest + ' cm');
+          if(entry.arm) pts.push('kol ' + entry.arm + ' cm');
+          if(entry.hip) pts.push('kalça ' + entry.hip + ' cm');
+          summaries.push('Ölçü eklendi: ' + pts.join(', '));
+        }
+      }
+      else if(a.type === 'update_profile' && typeof read === 'function' && typeof store === 'function'){
+        var pr = read('profile', {}) || {};
+        if(a.weight > 0) pr.weight = a.weight;
+        if(a.height > 0) pr.height = a.height;
+        if(a.age > 0) pr.age = a.age;
+        store('profile', pr);
+        if(typeof renderProfile === 'function') renderProfile();
+        if(typeof refreshDashboard === 'function') refreshDashboard();
+        summaries.push('Profil bilgileri güncellendi');
+      }
+      else if(a.type === 'navigate' && typeof navigate === 'function' && a.page){
+        navigate(a.page);
+        summaries.push('Sayfa açıldı');
+      }
+      else if(a.type === 'add_meal' && typeof addMeal === 'function'){
         var sel = el('fType');
         if(sel && a.mealType) sel.value = a.mealType;
         var p = Number(a.pro)||0, c = Number(a.carb)||0, f = Number(a.fat)||0;
@@ -5071,17 +5300,24 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
         var newPlan = {
           name: pname,
           level: 'Kişisel',
+          days: [{ day:'Gün 1', exercises: exs }],
           duration: '45–60 dk',
           focus: String(a.focus || 'Sesli asistan ile oluşturuldu'),
-          days: [{ name: 'Gün 1', focus: String(a.focus || 'Genel'), exercises: exs }]
+          split: 'Kişisel',
+          mode: 'Kısa'
         };
-        plans.unshift(newPlan);
+        var idx = plans.findIndex(function(x){ return x.name.toLocaleLowerCase('tr') === pname.toLocaleLowerCase('tr'); });
+        if(idx > -1) plans[idx] = newPlan; else plans.unshift(newPlan);
         ftAssignedProgramName = pname;
-        if(typeof store === 'function'){ store('plans', plans); store('assignedProgramName', pname); }
+        if(typeof store === 'function'){
+          var custom = plans.filter(function(x){ return x.level === 'Kişisel'; });
+          store('customPlans', custom);
+          store('assignedProgramName', pname);
+        }
         if(typeof renderPlans === 'function') renderPlans();
         if(typeof renderMyProgram === 'function') renderMyProgram();
         if(typeof navigate === 'function') navigate('myprogram');
-        summaries.push('"' + pname + '" programı (' + exs.length + ' hareket) oluşturuldu ve seçildi');
+        summaries.push('"' + pname + '" programı oluşturuldu ve seçildi');
       }
     });
     return summaries;
@@ -5189,7 +5425,7 @@ try{renderPlans();renderMyProgram()}catch(e){console.warn('v6 init',e)}
       }else if(ev.error === 'audio-capture'){
         msg = 'Mikrofon bulunamadı veya başka bir uygulama tarafından kullanılıyor.';
       }else if(ev.error === 'network'){
-        msg = 'Ses tanıma sunucusuna bağlanılamadı. İnternet bağlantını kontrol et.';
+        msg = 'Ses tanıma sunucusuna bağlanılamadı. Dosyayı file:// ile açtıysan veya Brave/Firefox kullanıyorsan bu hata oluşur; GitHub Pages (https://) üzerinde Chrome, Edge veya Safari ile dene ya da komutu aşağıya yaz.';
       }else if(ev.error === 'no-speech'){
         msg = 'Ses algılanamadı. Mikrofona daha yakın konuşup tekrar dene.';
       }else{
